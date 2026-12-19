@@ -1,2 +1,3 @@
-Glyph browser build from source commit bf29354e6f67f67aefbfcf7800036d1c1f61f472
-Built with python web/build.py Glyph.html
+Apollo browser build from source commit 67c46d16c8361be8841ddfe7a56993eda7083ef2
+Built with python web/build.py Apollo.html
+Release candidates run 50515348243

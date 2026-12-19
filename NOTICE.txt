@@ -1,4 +1,4 @@
-Glyph
+Apollo
 
 GPUI attribution retained with this distribution
 
