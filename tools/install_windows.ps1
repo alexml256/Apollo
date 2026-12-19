@@ -2,8 +2,11 @@ param([Parameter(Mandatory)][string]$PackageDirectory)
 $ErrorActionPreference = 'Stop'
 
 $source = (Resolve-Path -LiteralPath $PackageDirectory).Path
-$files = @('ApolloHome.exe', 'Apollo.exe', 'LICENSE', 'THIRD-PARTY-LICENSES.txt')
-if ([IO.File]::Exists((Join-Path $source 'NOTICE'))) { $files += 'NOTICE' }
+# Install the portable package as tools/package_release.py assembles it.
+$files = @(Get-ChildItem -LiteralPath $source -File | Sort-Object Name | ForEach-Object Name)
+foreach ($required in @('ApolloHome.exe', 'Apollo.exe', 'LICENSE', 'THIRD-PARTY-NOTICES.txt')) {
+    if ($files -notcontains $required) { throw "Not a complete Apollo portable package: $required is missing" }
+}
 $hashes = @{}
 foreach ($name in $files) {
     $hashes[$name] = (Get-FileHash -LiteralPath (Join-Path $source $name) -Algorithm SHA256).Hash
