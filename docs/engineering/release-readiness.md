@@ -6,6 +6,8 @@ The release changes the artwork and the two main themes. The document engine, th
 
 `tools/brand_assets.py` derives the application icon, the favicon, and the header mark from `assets/branding/apollo-logo.png` by resizing it alone. A check confirms that every icon frame equals a Lanczos resize of that file, so no inverted, cropped, or recoloured copy ships.
 
+The published files come from [run 50522479252](https://github.com/alexml256/Apollo/actions/runs/50522479252) on `5718a8c`. Both shipped executables carry the icon frames of the resized artwork and the web build embeds the same two images and no other. The hosted editor serves `Apollo.html` from the web ZIP unchanged, and its recovery suite passes in Chrome, Edge, and Firefox.
+
 ## v0.2.0 acceptance
 
 The release renames the project, gives it a new logo, and moves the native format to `.apollo`. It passes the same Release candidates gates as v0.1.1: Windows and Ubuntu native checks, Chrome, Edge, and Firefox browser suites, dependency and license verification, packaging and installation checks, and a source archive and workspace SBOM from the same commit.

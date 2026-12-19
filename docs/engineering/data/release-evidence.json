@@ -465,36 +465,36 @@
     }
   ],
   "packaging": {
-    "origin": "Release candidates run 50515348243 for the published commit 67c46d16c8361be8841ddfe7a56993eda7083ef2",
-    "release": "https://github.com/alexml256/Apollo/releases/tag/v0.2.0",
-    "run": "https://github.com/alexml256/Apollo/actions/runs/50515348243",
+    "origin": "Release candidates run 50522479252 for the published commit 5718a8c8379250d50a5ce8b7e0e4829335dc29ab",
+    "release": "https://github.com/alexml256/Apollo/releases/tag/v0.2.1",
+    "run": "https://github.com/alexml256/Apollo/actions/runs/50522479252",
     "packages": {
-      "Apollo-0.2.0-linux-amd64.deb": {
-        "sha256": "0e74f9e47b0b045b5e845260355376cd7e5785ae7c3764b9894c0d1a75db08ca",
-        "bytes": 12656944
+      "Apollo-0.2.1-linux-amd64.deb": {
+        "sha256": "352bb80e083a102673176345aa07abace3f2e3e2c29c2898af2fadcdbefd6f15",
+        "bytes": 12607572
       },
-      "Apollo-0.2.0-linux-x86_64.AppImage": {
-        "sha256": "d2ebdda72c2820be5bf8d8665b72ff2ffd0e70847bbb96b982d0f7a43c30931a",
-        "bytes": 15038968
+      "Apollo-0.2.1-linux-x86_64.AppImage": {
+        "sha256": "ef7c265026400e9a00283e448898b66c298a7045acb9af1de4b3d8ad390096d0",
+        "bytes": 15002104
       },
-      "Apollo-0.2.0-source.zip": {
-        "sha256": "bf4caa48aa1ef06ed6e7d4a440705977f33efd16c631af64a92e7a16874f1e8d",
-        "bytes": 3494058
+      "Apollo-0.2.1-source.zip": {
+        "sha256": "eb131c0c7f792c32c2f640809b2967aa0af57b12a1c86016ce2d6d184c0fe101",
+        "bytes": 2541888
       },
-      "Apollo-0.2.0-web.zip": {
-        "sha256": "4106d148da7052ffe07322a831df1208851efd2554f45fc960e7d3805fac01a6",
-        "bytes": 4596003
+      "Apollo-0.2.1-web.zip": {
+        "sha256": "afd6cdfdde5553d1920644e39bac42ded4dbe82e25ee81ac06c8f516c310f68c",
+        "bytes": 4562070
       },
-      "Apollo-0.2.0-windows-x64-setup.exe": {
-        "sha256": "c50fd1e1ec974bd50298fb51b6d601458c9423de3e4ea56b8336df45155855a5",
-        "bytes": 12487861
+      "Apollo-0.2.1-windows-x64-setup.exe": {
+        "sha256": "158aa94df19807f38a01a11204e3821aae2414775c6a790471f834c6ed217e18",
+        "bytes": 12314463
       },
-      "Apollo-0.2.0-windows-x64.zip": {
-        "sha256": "3ad6d8b298fd1b22271f73256673bfbb695b1c4ecf7c06b1bbb529fb4ef85274",
-        "bytes": 12108815
+      "Apollo-0.2.1-windows-x64.zip": {
+        "sha256": "4a6e4c29d19b98566ca1b22491c7658c36f62b78e9660b0f16b914a900eb75e0",
+        "bytes": 11921000
       },
       "SBOM.cdx.json": {
-        "sha256": "727031770d8c02271b547c08bbb1816d8c934c47a20aac91e0dd9cbe113b85ff",
+        "sha256": "f25f400ae685ae7f8952560cab54701b34e34e0ced3609742194d2db61a93bdd",
         "bytes": 766294
       }
     }
@@ -673,6 +673,14 @@
           "scale"
         ]
       }
-    }
+    },
+    "published_commit": "5718a8c8379250d50a5ce8b7e0e4829335dc29ab",
+    "release_candidates": "https://github.com/alexml256/Apollo/actions/runs/50522479252",
+    "hosted_build": "d854270323436b3cf8d24eb89a94aa4b746ea871",
+    "hosted_recovery_passed": [
+      "edge",
+      "chrome",
+      "firefox"
+    ]
   }
 }
