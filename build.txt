@@ -1,3 +1,3 @@
-Apollo browser build from source commit 67c46d16c8361be8841ddfe7a56993eda7083ef2
+Apollo browser build from source commit 5718a8c8379250d50a5ce8b7e0e4829335dc29ab
 Built with python web/build.py Apollo.html
-Release candidates run 50515348243
+Release candidates run 50522479252
