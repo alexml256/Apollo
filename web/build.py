@@ -22,8 +22,7 @@ def main():
     if not wasm.startswith(b"\0asm"):
         parser.error("invalid WASM module")
     html = (web / "index.html").read_text(encoding="utf-8")
-    for asset, mime in (("apollo-mark.png", "image/png"), ("apollo-mark-dark.png", "image/png"),
-                        ("apollo-favicon.ico", "image/x-icon")):
+    for asset, mime in (("apollo-mark.png", "image/png"), ("apollo-favicon.ico", "image/x-icon")):
         resource = "assets/branding/" + asset
         data = base64.b64encode((root / resource).read_bytes()).decode("ascii")
         html = html.replace("../" + resource, "data:" + mime + ";base64," + data)

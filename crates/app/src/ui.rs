@@ -5,7 +5,7 @@ use gpui::{
 };
 
 use crate::{
-    DARK_LOGO, LOGO, Screen, Workspace,
+    LOGO, Screen, Workspace,
     library::Section,
     page,
     theme::{Appearance, Theme},
@@ -225,10 +225,10 @@ impl Workspace {
         let save = command("save-file", theme, false, enabled)
             .px(px(12.))
             .bg(rgb(theme.accent_fill))
-            .text_color(rgb(0xffffff))
+            .text_color(rgb(theme.accent_ink))
             .font_weight(FontWeight::SEMIBOLD)
             .hover(move |style| style.bg(rgb(theme.accent_hover)))
-            .child(icon(Icon::Save, 0xffffff))
+            .child(icon(Icon::Save, theme.accent_ink))
             .child("Save")
             .on_click(cx.listener(|view, _, window, cx| view.save(false, window, cx)));
         div()
@@ -243,9 +243,9 @@ impl Workspace {
             .border_color(rgb(theme.line))
             .child(
                 command("back-to-library", theme, false, enabled)
-                    .h(px(38.))
+                    .h(px(44.))
                     .child(icon(Icon::Back, theme.muted))
-                    .child(brand(theme))
+                    .child(brand())
                     .on_click(cx.listener(|view, _, window, cx| {
                         view.show_library(Section::Home, window, cx)
                     })),
@@ -780,10 +780,10 @@ impl Workspace {
     }
 }
 
-pub(crate) fn brand(theme: Theme) -> Div {
-    let mark = if theme.dark { DARK_LOGO } else { LOGO };
-    let logo = img(gpui::ImageSource::Resource(Resource::Embedded(mark.into())))
-        .size(px(31.))
+/// The logo and name. The artwork is the same in every theme.
+pub(crate) fn brand() -> Div {
+    let logo = img(gpui::ImageSource::Resource(Resource::Embedded(LOGO.into())))
+        .size(px(40.))
         .flex_shrink_0();
     div()
         .flex()

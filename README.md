@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/apollo-readme-dark.png">
-    <img src="assets/branding/apollo-readme-light.png" width="216" height="216" alt="Apollo logo">
-  </picture>
+  <img src="assets/branding/apollo-logo.png" width="128" height="128" alt="Apollo logo">
 </p>
 <h1 align="center">Apollo</h1>
 <p align="center"><strong>Documents at native speed.</strong></p>
@@ -12,20 +9,20 @@
 </p>
 <p align="center">
   <a href="https://alexml256.github.io/Apollo/"><strong>Try Apollo in your browser</strong></a> ·
-  <a href="#get-apollo">Download v0.2.0</a> ·
+  <a href="#get-apollo">Download v0.2.1</a> ·
   <a href="#measured-performance">Benchmarks</a>
 </p>
-<p align="center"><a href="LICENSE">Apache 2.0</a> · <a href="https://github.com/alexml256/Apollo/releases/tag/v0.2.0">Release notes</a></p>
+<p align="center"><a href="LICENSE">Apache 2.0</a> · <a href="https://github.com/alexml256/Apollo/releases/tag/v0.2.1">Release notes</a></p>
 
 ## Get Apollo
 
 | Platform | Get started |
 | --- | --- |
-| **Windows x64** | Run the installer and open Apollo from Start. [Installer](https://github.com/alexml256/Apollo/releases/download/v0.2.0/Apollo-0.2.0-windows-x64-setup.exe) · [Portable ZIP](https://github.com/alexml256/Apollo/releases/download/v0.2.0/Apollo-0.2.0-windows-x64.zip) |
-| **Ubuntu 24.04 x86-64** | Install the DEB or use the AppImage on a compatible system. [DEB](https://github.com/alexml256/Apollo/releases/download/v0.2.0/Apollo-0.2.0-linux-amd64.deb) · [AppImage](https://github.com/alexml256/Apollo/releases/download/v0.2.0/Apollo-0.2.0-linux-x86_64.AppImage) |
-| **Offline browser** | Extract the ZIP and open `Apollo.html` in Chrome, Edge, or Firefox. [Web ZIP](https://github.com/alexml256/Apollo/releases/download/v0.2.0/Apollo-0.2.0-web.zip) |
+| **Windows x64** | Run the installer and open Apollo from Start. [Installer](https://github.com/alexml256/Apollo/releases/download/v0.2.1/Apollo-0.2.1-windows-x64-setup.exe) · [Portable ZIP](https://github.com/alexml256/Apollo/releases/download/v0.2.1/Apollo-0.2.1-windows-x64.zip) |
+| **Ubuntu 24.04 x86-64** | Install the DEB or use the AppImage on a compatible system. [DEB](https://github.com/alexml256/Apollo/releases/download/v0.2.1/Apollo-0.2.1-linux-amd64.deb) · [AppImage](https://github.com/alexml256/Apollo/releases/download/v0.2.1/Apollo-0.2.1-linux-x86_64.AppImage) |
+| **Offline browser** | Extract the ZIP and open `Apollo.html` in Chrome, Edge, or Firefox. [Web ZIP](https://github.com/alexml256/Apollo/releases/download/v0.2.1/Apollo-0.2.1-web.zip) |
 
-Windows packages are unsigned. Apollo adopts the library, settings, and drafts of an earlier release on first launch. Documents saved in the earlier native format do not open; export them as Word or text first. [Installation guide](docs/getting-started/installation.md) · [Release checksums](https://github.com/alexml256/Apollo/releases/download/v0.2.0/SHA256SUMS.txt)
+Windows packages are unsigned. Apollo adopts the library, settings, and drafts of an earlier release on first launch. Documents saved in the earlier native format do not open; export them as Word or text first. [Installation guide](docs/getting-started/installation.md) · [Release checksums](https://github.com/alexml256/Apollo/releases/download/v0.2.1/SHA256SUMS.txt)
 
 <p align="center"><img src="assets/demos/apollo.gif" width="960" alt="Apollo edits and exports a synthetic Word document, searches nested tabs, updates a table, and views a PDF"></p>
 

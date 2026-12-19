@@ -604,5 +604,75 @@
       "chrome",
       "firefox"
     ]
+  },
+  "artwork": {
+    "version": "0.2.1",
+    "source": "assets/branding/apollo-logo.png",
+    "sha256": "d789794153b7e36889923e31961712da0d8cfada22b664694ce505c2833cf89d",
+    "derived_by_resizing_only": true,
+    "icon_frames": [
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      64,
+      128,
+      256
+    ],
+    "favicon_frames": [
+      16,
+      32,
+      48
+    ],
+    "header_mark_px": 80,
+    "header_logo_px": 40,
+    "themes": {
+      "main": [
+        "light",
+        "dark"
+      ],
+      "main_palette": "grey, white, black",
+      "additional": [
+        "sepia",
+        "cyberpunk"
+      ]
+    },
+    "windows_release": {
+      "tests_passed": 50,
+      "test_binaries": 18,
+      "clippy_all_targets_all_features": true
+    },
+    "browser_suites": {
+      "chrome": {
+        "version": "158.0.8127.108",
+        "passed": [
+          "library",
+          "previews",
+          "tabs",
+          "recovery",
+          "migration",
+          "word",
+          "pdf",
+          "layout",
+          "scale"
+        ]
+      },
+      "firefox": {
+        "version": "153.0 (Playwright)",
+        "passed": [
+          "library",
+          "previews",
+          "tabs",
+          "recovery",
+          "migration",
+          "word",
+          "pdf",
+          "layout",
+          "scale"
+        ]
+      }
+    }
   }
 }

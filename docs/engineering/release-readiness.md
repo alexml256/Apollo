@@ -1,5 +1,11 @@
 # Apollo release checks
 
+## v0.2.1 acceptance
+
+The release changes the artwork and the two main themes. The document engine, the file formats, and the data paths are those of v0.2.0, and the release passes the same Release candidates gates.
+
+`tools/brand_assets.py` derives the application icon, the favicon, and the header mark from `assets/branding/apollo-logo.png` by resizing it alone. A check confirms that every icon frame equals a Lanczos resize of that file, so no inverted, cropped, or recoloured copy ships.
+
 ## v0.2.0 acceptance
 
 The release renames the project, gives it a new logo, and moves the native format to `.apollo`. It passes the same Release candidates gates as v0.1.1: Windows and Ubuntu native checks, Chrome, Edge, and Firefox browser suites, dependency and license verification, packaging and installation checks, and a source archive and workspace SBOM from the same commit.

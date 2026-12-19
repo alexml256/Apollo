@@ -6,9 +6,9 @@
     "component": {
       "type": "application",
       "name": "apollo",
-      "version": "0.2.0",
-      "bom-ref": "pkg:cargo/apollo@0.2.0",
-      "purl": "pkg:cargo/apollo@0.2.0"
+      "version": "0.2.1",
+      "bom-ref": "pkg:cargo/apollo@0.2.1",
+      "purl": "pkg:cargo/apollo@0.2.1"
     },
     "properties": [
       {
@@ -411,9 +411,9 @@
     {
       "type": "library",
       "name": "apollo-document",
-      "version": "0.2.0",
-      "bom-ref": "pkg:cargo/apollo-document@0.2.0",
-      "purl": "pkg:cargo/apollo-document@0.2.0",
+      "version": "0.2.1",
+      "bom-ref": "pkg:cargo/apollo-document@0.2.1",
+      "purl": "pkg:cargo/apollo-document@0.2.1",
       "properties": [
         {
           "name": "apollo:dependency-scope",
@@ -429,9 +429,9 @@
     {
       "type": "library",
       "name": "apollo-formats",
-      "version": "0.2.0",
-      "bom-ref": "pkg:cargo/apollo-formats@0.2.0",
-      "purl": "pkg:cargo/apollo-formats@0.2.0",
+      "version": "0.2.1",
+      "bom-ref": "pkg:cargo/apollo-formats@0.2.1",
+      "purl": "pkg:cargo/apollo-formats@0.2.1",
       "properties": [
         {
           "name": "apollo:dependency-scope",
@@ -447,9 +447,9 @@
     {
       "type": "library",
       "name": "apollo-storage",
-      "version": "0.2.0",
-      "bom-ref": "pkg:cargo/apollo-storage@0.2.0",
-      "purl": "pkg:cargo/apollo-storage@0.2.0",
+      "version": "0.2.1",
+      "bom-ref": "pkg:cargo/apollo-storage@0.2.1",
+      "purl": "pkg:cargo/apollo-storage@0.2.1",
       "properties": [
         {
           "name": "apollo:dependency-scope",
@@ -465,9 +465,9 @@
     {
       "type": "library",
       "name": "apollo-validation",
-      "version": "0.2.0",
-      "bom-ref": "pkg:cargo/apollo-validation@0.2.0",
-      "purl": "pkg:cargo/apollo-validation@0.2.0",
+      "version": "0.2.1",
+      "bom-ref": "pkg:cargo/apollo-validation@0.2.1",
+      "purl": "pkg:cargo/apollo-validation@0.2.1",
       "properties": [
         {
           "name": "apollo:dependency-scope",
@@ -483,9 +483,9 @@
     {
       "type": "library",
       "name": "apollo-web",
-      "version": "0.2.0",
-      "bom-ref": "pkg:cargo/apollo-web@0.2.0",
-      "purl": "pkg:cargo/apollo-web@0.2.0",
+      "version": "0.2.1",
+      "bom-ref": "pkg:cargo/apollo-web@0.2.1",
+      "purl": "pkg:cargo/apollo-web@0.2.1",
       "properties": [
         {
           "name": "apollo:dependency-scope",
@@ -24396,7 +24396,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/apollo-document@0.2.0",
+      "ref": "pkg:cargo/apollo-document@0.2.1",
       "dependsOn": [
         "pkg:cargo/proptest@1.12.0",
         "pkg:cargo/regex@1.13.2",
@@ -24408,10 +24408,10 @@
       ]
     },
     {
-      "ref": "pkg:cargo/apollo-formats@0.2.0",
+      "ref": "pkg:cargo/apollo-formats@0.2.1",
       "dependsOn": [
-        "pkg:cargo/apollo-document@0.2.0",
-        "pkg:cargo/apollo-storage@0.2.0",
+        "pkg:cargo/apollo-document@0.2.1",
+        "pkg:cargo/apollo-storage@0.2.1",
         "pkg:cargo/base64@0.22.1",
         "pkg:cargo/cfb@0.17.0",
         "pkg:cargo/encoding_rs@0.8.44",
@@ -24430,9 +24430,9 @@
       ]
     },
     {
-      "ref": "pkg:cargo/apollo-storage@0.2.0",
+      "ref": "pkg:cargo/apollo-storage@0.2.1",
       "dependsOn": [
-        "pkg:cargo/apollo-document@0.2.0",
+        "pkg:cargo/apollo-document@0.2.1",
         "pkg:cargo/base64@0.22.1",
         "pkg:cargo/serde@1.0.229",
         "pkg:cargo/serde_json@1.0.157",
@@ -24443,10 +24443,10 @@
       ]
     },
     {
-      "ref": "pkg:cargo/apollo-validation@0.2.0",
+      "ref": "pkg:cargo/apollo-validation@0.2.1",
       "dependsOn": [
-        "pkg:cargo/apollo-document@0.2.0",
-        "pkg:cargo/apollo-storage@0.2.0",
+        "pkg:cargo/apollo-document@0.2.1",
+        "pkg:cargo/apollo-storage@0.2.1",
         "pkg:cargo/criterion@0.8.2",
         "pkg:cargo/parley@0.14.0",
         "pkg:cargo/tempfile@3.27.0",
@@ -24454,20 +24454,20 @@
       ]
     },
     {
-      "ref": "pkg:cargo/apollo-web@0.2.0",
+      "ref": "pkg:cargo/apollo-web@0.2.1",
       "dependsOn": [
-        "pkg:cargo/apollo-document@0.2.0",
-        "pkg:cargo/apollo-formats@0.2.0",
-        "pkg:cargo/apollo-storage@0.2.0",
+        "pkg:cargo/apollo-document@0.2.1",
+        "pkg:cargo/apollo-formats@0.2.1",
+        "pkg:cargo/apollo-storage@0.2.1",
         "pkg:cargo/serde_json@1.0.157"
       ]
     },
     {
-      "ref": "pkg:cargo/apollo@0.2.0",
+      "ref": "pkg:cargo/apollo@0.2.1",
       "dependsOn": [
-        "pkg:cargo/apollo-document@0.2.0",
-        "pkg:cargo/apollo-formats@0.2.0",
-        "pkg:cargo/apollo-storage@0.2.0",
+        "pkg:cargo/apollo-document@0.2.1",
+        "pkg:cargo/apollo-formats@0.2.1",
+        "pkg:cargo/apollo-storage@0.2.1",
         "pkg:cargo/base64@0.22.1",
         "pkg:cargo/dirs@4.0.0",
         "pkg:cargo/embed-resource@3.0.12",

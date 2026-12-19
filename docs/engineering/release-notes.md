@@ -1,3 +1,21 @@
+# Apollo v0.2.1 — The Artwork, Grey Themes
+
+Apollo is a local-first document editor built with Rust for Windows x64, Ubuntu 24.04 x86-64, and Chrome, Edge, and Firefox.
+
+- The application icon, the window headers, the browser favicon, and the documentation show the Apollo artwork itself, the white head on its black square. It stays the same in every theme.
+- The Light and Dark themes use grey, white, and black. Sepia and Cyberpunk keep their colours.
+
+## Before you upgrade
+
+- Documents, library, settings, and the chosen appearance stay as they are.
+- Documents saved by the release before v0.2.0 do not open. Export them as Word or text from that release first.
+
+## Download
+
+Use the Windows setup wizard or portable ZIP, the Ubuntu package or Linux AppImage, or open the offline `Apollo.html` included in the web ZIP. Match your download against `SHA256SUMS.txt`. [Installation](../getting-started/installation.md)
+
+[Engineering checks](release-readiness.md) · [License inventory and notices](../../THIRD-PARTY.md)
+
 # Apollo v0.2.0 — New Name, New Logo
 
 Apollo is a local-first document editor built with Rust for Windows x64, Ubuntu 24.04 x86-64, and Chrome, Edge, and Firefox.

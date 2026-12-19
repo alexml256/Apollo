@@ -171,7 +171,7 @@ impl Workspace {
             .gap(px(16.))
             .border_b_1()
             .border_color(rgb(theme.line))
-            .child(brand(theme))
+            .child(brand())
             .child(div().flex_1())
             .when(self.editor_open, |row| {
                 row.child(
@@ -669,6 +669,6 @@ fn page_preview(preview: Option<&Preview>, width: Pixels, theme: Theme) -> Div {
                     .child(text.clone())
             }))
     } else {
-        paper.child(icon(Icon::Document, theme.accent_fill))
+        paper.child(icon(Icon::Document, theme.preview_ink))
     }
 }

@@ -2,7 +2,6 @@ fn main() {
     #[cfg(windows)]
     {
         println!("cargo:rerun-if-changed=assets/apollo.ico");
-        println!("cargo:rerun-if-changed=assets/apollo-dark.ico");
         println!("cargo:rerun-if-changed=assets/apollo.rc");
         embed_resource::compile("assets/apollo.rc", embed_resource::NONE)
             .manifest_optional()

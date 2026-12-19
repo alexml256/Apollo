@@ -1,5 +1,13 @@
 # Apollo test report
 
+## v0.2.1 artwork and theme checks
+
+The release changes the artwork, the two main themes, and the header that shows the logo. On Windows, the release workspace passes clippy with all targets and features and 50 tests in 18 test binaries. The nine browser suites pass in Chrome 158 and Firefox 153 with the grey Light and Dark themes.
+
+`tools/brand_assets.py` derives the application icon, the browser favicon, and the header mark from the artwork by resizing it alone. A check compares every frame of both icons with a Lanczos resize of `assets/branding/apollo-logo.png` and finds them identical. The desktop header draws the 80 px mark at 40 px as an exact 2 × 2 average of its pixels, and the same artwork is shown in every theme.
+
+[Artwork tool](../../tools/brand_assets.py) · [Release candidates](https://github.com/alexml256/Apollo/actions/workflows/candidates.yml)
+
 ## v0.2.0 rename checks
 
 The rename leaves the document engine unchanged. On Windows, the release workspace passes clippy with all targets and features and 50 tests in 18 test binaries, including four new tests for adopting the previous data folder and rejecting the previous container identifier. The nine browser suites pass in Chrome 158 and Firefox 153 against the offline build: library, previews, tabs, recovery, migration, Word, PDF, layout, and scale. Forced termination restores the edited draft, with the first durable checkpoint observed 0.271 s after the edit.

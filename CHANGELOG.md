@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.1
+
+- Show the Apollo artwork itself in the application icon, the window headers, the browser favicon, and the documentation. It no longer changes with the theme.
+- Restyle the Light and Dark themes in grey, white, and black. Sepia and Cyberpunk keep their colours.
+
 ## v0.2.0
 
 - New name and logo across the desktop app, the browser edition, the packages, and the documentation.

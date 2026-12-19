@@ -79,7 +79,6 @@ struct Home {
     dark: bool,
     fonts: Fonts,
     icon: HICON,
-    dark_icon: HICON,
     search: HWND,
     rename: HWND,
     edit_brush: HBRUSH,
@@ -93,8 +92,6 @@ impl Home {
     fn new(library: Library, dpi: i32, icon: HICON, dark: bool) -> Self {
         let (tx, rx) = mpsc::channel();
         let status = library.error();
-        let dark_icon =
-            unsafe { LoadIconW(GetModuleHandleW(null()), std::ptr::without_provenance(2)) };
         Self {
             first_frame: None,
             library,
@@ -118,7 +115,6 @@ impl Home {
             dark,
             fonts: Fonts::new(),
             icon,
-            dark_icon: if dark_icon.is_null() { icon } else { dark_icon },
             search: null_mut(),
             rename: null_mut(),
             edit_brush: null_mut(),
@@ -664,7 +660,12 @@ pub(crate) fn run(library: Library, visit: Visit) -> (Library, Launch, Visit) {
     unsafe {
         SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         let instance = GetModuleHandleW(null());
-        let icon = LoadIconW(instance, std::ptr::without_provenance(1));
+        let resource = std::ptr::without_provenance::<u16>(1);
+        let icon = LoadIconW(instance, resource);
+        let dpi = GetDpiForSystem().max(96) as i32;
+        // The header shows the artwork at 40 px. Load the frame for that size on this display.
+        let side = (40 * dpi + 48) / 96;
+        let header = LoadImageW(instance, resource, IMAGE_ICON, side, side, LR_SHARED);
         let class = windows_sys::w!("ApolloDocumentLibrary");
         let wc = WNDCLASSW {
             lpfnWndProc: Some(wndproc),
@@ -674,8 +675,12 @@ pub(crate) fn run(library: Library, visit: Visit) -> (Library, Launch, Visit) {
             lpszClassName: class,
             ..Default::default()
         };
-        let dpi = GetDpiForSystem().max(96) as i32;
-        let state = Box::new(RefCell::new(Home::new(library, dpi, icon, system_dark())));
+        let state = Box::new(RefCell::new(Home::new(
+            library,
+            dpi,
+            if header.is_null() { icon } else { header },
+            system_dark(),
+        )));
         {
             let mut home = state.borrow_mut();
             home.section = visit.section.unwrap_or(Section::Home);

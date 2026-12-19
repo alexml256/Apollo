@@ -174,13 +174,12 @@ impl Home {
         self.targets.clear();
         c.box_(Area::new(0, 0, width, height), t.chrome, t.chrome, 0);
         c.box_(Area::new(0, 0, width, 61), t.panel, t.line, 0);
-        let icon = if t.dark { self.dark_icon } else { self.icon };
         unsafe {
-            DrawIconEx(dc, 22, 14, icon, 32, 32, 0, null_mut(), DI_NORMAL);
+            DrawIconEx(dc, 18, 10, self.icon, 40, 40, 0, null_mut(), DI_NORMAL);
         }
         c.label(
             "Apollo",
-            Area::new(62, 6, 125, 48),
+            Area::new(66, 6, 125, 48),
             23,
             true,
             t.ink,
@@ -459,7 +458,7 @@ impl Home {
                         Area::new(paper.x + 15, paper.y + 15, 66, 24),
                         10,
                         true,
-                        t.accent_fill,
+                        t.preview_ink,
                         DT_LEFT,
                     );
                 }

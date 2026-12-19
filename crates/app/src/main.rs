@@ -52,7 +52,6 @@ use gpui::{
 };
 
 const LOGO: &str = "apollo-mark.png";
-const DARK_LOGO: &str = "apollo-mark-dark.png";
 
 struct Assets;
 
@@ -60,7 +59,6 @@ impl AssetSource for Assets {
     fn load(&self, path: &str) -> gpui::Result<Option<Cow<'static, [u8]>>> {
         let bytes = match path {
             LOGO => include_bytes!("../../../assets/branding/apollo-mark.png").as_slice(),
-            DARK_LOGO => include_bytes!("../../../assets/branding/apollo-mark-dark.png").as_slice(),
             _ => return Ok(None),
         };
         Ok(Some(Cow::Borrowed(bytes)))
@@ -68,7 +66,7 @@ impl AssetSource for Assets {
 
     fn list(&self, path: &str) -> gpui::Result<Vec<SharedString>> {
         Ok(if path.is_empty() {
-            vec![LOGO.into(), DARK_LOGO.into()]
+            vec![LOGO.into()]
         } else {
             Vec::new()
         })
