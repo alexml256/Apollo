@@ -4,6 +4,8 @@
 
 The release renames the project, gives it a new logo, and moves the native format to `.apollo`. It passes the same Release candidates gates as v0.1.1: Windows and Ubuntu native checks, Chrome, Edge, and Firefox browser suites, dependency and license verification, packaging and installation checks, and a source archive and workspace SBOM from the same commit.
 
+The published files come from [run 50515348243](https://github.com/alexml256/Apollo/actions/runs/50515348243) on `67c46d1`. The release checksum file covers all published package files and the SBOM, and the hosted editor serves `Apollo.html` from the web ZIP unchanged. The recovery suite passes against the live site in Chrome, Edge, and Firefox.
+
 A browser regression seeds the library, settings, drafts, and retirement markers of an earlier release under their previous names. It checks that the first launch adopts them, keeps the documents and settings saved by this release, follows revision links to their new keys, removes the previous names, creates nothing where the earlier release never ran, and changes nothing on a later launch. Desktop unit tests cover adopting the previous data folder, and a storage test rejects the previous container identifier and file extension.
 
 [Migration regression](../../tools/test_web_migration.cjs) · [Desktop adoption](../../crates/app/src/recovery_paths.rs) · [Release candidates](https://github.com/alexml256/Apollo/actions/workflows/candidates.yml)

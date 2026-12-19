@@ -465,8 +465,39 @@
     }
   ],
   "packaging": {
-    "origin": "Release candidates run for the published commit",
-    "files": "SHA256SUMS.txt of the v0.2.0 release"
+    "origin": "Release candidates run 50515348243 for the published commit 67c46d16c8361be8841ddfe7a56993eda7083ef2",
+    "release": "https://github.com/alexml256/Apollo/releases/tag/v0.2.0",
+    "run": "https://github.com/alexml256/Apollo/actions/runs/50515348243",
+    "packages": {
+      "Apollo-0.2.0-linux-amd64.deb": {
+        "sha256": "0e74f9e47b0b045b5e845260355376cd7e5785ae7c3764b9894c0d1a75db08ca",
+        "bytes": 12656944
+      },
+      "Apollo-0.2.0-linux-x86_64.AppImage": {
+        "sha256": "d2ebdda72c2820be5bf8d8665b72ff2ffd0e70847bbb96b982d0f7a43c30931a",
+        "bytes": 15038968
+      },
+      "Apollo-0.2.0-source.zip": {
+        "sha256": "bf4caa48aa1ef06ed6e7d4a440705977f33efd16c631af64a92e7a16874f1e8d",
+        "bytes": 3494058
+      },
+      "Apollo-0.2.0-web.zip": {
+        "sha256": "4106d148da7052ffe07322a831df1208851efd2554f45fc960e7d3805fac01a6",
+        "bytes": 4596003
+      },
+      "Apollo-0.2.0-windows-x64-setup.exe": {
+        "sha256": "c50fd1e1ec974bd50298fb51b6d601458c9423de3e4ea56b8336df45155855a5",
+        "bytes": 12487861
+      },
+      "Apollo-0.2.0-windows-x64.zip": {
+        "sha256": "3ad6d8b298fd1b22271f73256673bfbb695b1c4ecf7c06b1bbb529fb4ef85274",
+        "bytes": 12108815
+      },
+      "SBOM.cdx.json": {
+        "sha256": "727031770d8c02271b547c08bbb1816d8c934c47a20aac91e0dd9cbe113b85ff",
+        "bytes": 766294
+      }
+    }
   },
   "privacy": {
     "checked": "source tree, extracted/embedded WASM, native payloads, portable archive, NSIS installer as bytes, Web ZIP, unmodified MPL notice archives where present",
@@ -561,6 +592,15 @@
       }
     },
     "storage_shared_between_addresses": [
+      "chrome",
+      "firefox"
+    ],
+    "published_commit": "67c46d16c8361be8841ddfe7a56993eda7083ef2",
+    "release_candidates": "https://github.com/alexml256/Apollo/actions/runs/50515348243",
+    "hosted_editor": "https://alexml256.github.io/Apollo/",
+    "hosted_build": "82c2cba765dd84bbacee639d5b613112bfe9efec",
+    "hosted_recovery_passed": [
+      "edge",
       "chrome",
       "firefox"
     ]
