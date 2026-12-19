@@ -2,7 +2,7 @@
 
 ## v0.2.0 release checks
 
-The rename adds no dependency and changes no data path outside the user's own folders. The release workflow repeats the locked dependency audit, the license review, and the distribution screens for the build outputs, the embedded WebAssembly, the source archive, and the installed packages. The browser build embeds the new icon files and keeps an empty local import guide. Adoption reads the previous names from the browser profile and the per-user data folder and removes each previous entry after its copy is stored.
+The rename adds no dependency and changes no data path outside the user's own folders. The release updates serde_json from 1.0.154 to 1.0.157, which closes RUSTSEC-2026-0649, RUSTSEC-2026-0650, and RUSTSEC-2026-0659. The remaining fifteen unmaintained warnings keep their reviewed assessments. The release workflow repeats the locked dependency audit, the license review, and the distribution screens for the build outputs, the embedded WebAssembly, the source archive, and the installed packages. The browser build embeds the new icon files and keeps an empty local import guide. Adoption reads the previous names from the browser profile and the per-user data folder and removes each previous entry after its copy is stored.
 
 ## v0.1.1 release checks
 

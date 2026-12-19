@@ -6,6 +6,7 @@
 - Save native documents as `.apollo`. Documents saved by earlier releases do not open, so export them as Word or text first.
 - Adopt the library, settings, and recovery drafts of an earlier release on first launch, on the desktop and in the browser.
 - Name Apollo as the author of Word comments.
+- Update serde_json to 1.0.157, closing three published security advisories.
 
 ## v0.1.1
 

@@ -566,7 +566,7 @@ serde_core 1.0.229 | MIT OR Apache-2.0 | https://static.crates.io/crates/serde_c
 serde_derive 1.0.229 | MIT OR Apache-2.0 | https://static.crates.io/crates/serde_derive/serde_derive-1.0.229.crate | SHA-256 e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348
 serde_derive_internals 0.30.0 | MIT OR Apache-2.0 | https://static.crates.io/crates/serde_derive_internals/serde_derive_internals-0.30.0.crate | SHA-256 f852137cce035d6a4df67ccce505ff6b3e9fd3a10e3e52b24dc71e650bb1a9bd
 serde_fmt 1.1.0 | Apache-2.0 OR MIT | https://static.crates.io/crates/serde_fmt/serde_fmt-1.1.0.crate | SHA-256 6e497af288b3b95d067a23a4f749f2861121ffcb2f6d8379310dcda040c345ed
-serde_json 1.0.154 | MIT OR Apache-2.0 | https://static.crates.io/crates/serde_json/serde_json-1.0.154.crate | SHA-256 e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6
+serde_json 1.0.157 | MIT OR Apache-2.0 | https://static.crates.io/crates/serde_json/serde_json-1.0.157.crate | SHA-256 debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc
 serde_json_lenient 0.2.4 | MIT/Apache-2.0 | https://static.crates.io/crates/serde_json_lenient/serde_json_lenient-0.2.4.crate | SHA-256 0e033097bf0d2b59a62b42c18ebbb797503839b26afdda2c4e1415cb6c813540
 serde_repr 0.1.21 | MIT OR Apache-2.0 | https://static.crates.io/crates/serde_repr/serde_repr-0.1.21.crate | SHA-256 8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906
 serde_spanned 0.6.9 | MIT OR Apache-2.0 | https://static.crates.io/crates/serde_spanned/serde_spanned-0.6.9.crate | SHA-256 bf41e0cfaf7226dca15e8197172c295a782857fcb97fad1808a166870dee75a3
@@ -1359,7 +1359,7 @@ serde 1.0.229 (LICENSE-MIT)
 serde_core 1.0.229 (LICENSE-MIT)
 serde_derive 1.0.229 (LICENSE-MIT)
 serde_derive_internals 0.30.0 (LICENSE-MIT)
-serde_json 1.0.154 (LICENSE-MIT)
+serde_json 1.0.157 (LICENSE-MIT)
 serde_json_lenient 0.2.4 (LICENSE-MIT)
 serde_repr 0.1.21 (LICENSE-MIT)
 smol 2.0.2 (LICENSE-MIT)
@@ -2583,7 +2583,7 @@ serde 1.0.229 (LICENSE-APACHE)
 serde_core 1.0.229 (LICENSE-APACHE)
 serde_derive 1.0.229 (LICENSE-APACHE)
 serde_derive_internals 0.30.0 (LICENSE-APACHE)
-serde_json 1.0.154 (LICENSE-APACHE)
+serde_json 1.0.157 (LICENSE-APACHE)
 serde_json_lenient 0.2.4 (LICENSE-APACHE)
 serde_repr 0.1.21 (LICENSE-APACHE)
 serde_urlencoded 0.7.1 (LICENSE-APACHE)
