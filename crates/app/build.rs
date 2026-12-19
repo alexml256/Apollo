@@ -1,12 +1,12 @@
 fn main() {
     #[cfg(windows)]
     {
-        println!("cargo:rerun-if-changed=assets/glyph.ico");
-        println!("cargo:rerun-if-changed=assets/glyph-dark.ico");
-        println!("cargo:rerun-if-changed=assets/glyph.rc");
-        embed_resource::compile("assets/glyph.rc", embed_resource::NONE)
+        println!("cargo:rerun-if-changed=assets/apollo.ico");
+        println!("cargo:rerun-if-changed=assets/apollo-dark.ico");
+        println!("cargo:rerun-if-changed=assets/apollo.rc");
+        embed_resource::compile("assets/apollo.rc", embed_resource::NONE)
             .manifest_optional()
-            .expect("failed to embed the Glyph icon");
+            .expect("failed to embed the Apollo icon");
         if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
             // The library needs neither Direct3D nor the document layout engine.
             // Load their Windows components on the first call from the editor.
@@ -19,7 +19,7 @@ fn main() {
                 "icuuc.dll",
                 "comdlg32.dll",
             ] {
-                println!("cargo:rustc-link-arg-bin=glyph=/DELAYLOAD:{dll}");
+                println!("cargo:rustc-link-arg-bin=apollo=/DELAYLOAD:{dll}");
             }
             if std::env::var_os("CARGO_FEATURE_PACKAGED_LIBRARY").is_some() {
                 // These APIs serve file picking, sharing and the Recycle Bin. Activating
@@ -34,7 +34,7 @@ fn main() {
                     "dwmapi.dll",
                     "gdi32.dll",
                 ] {
-                    println!("cargo:rustc-link-arg-bin=glyph-home=/DELAYLOAD:{dll}");
+                    println!("cargo:rustc-link-arg-bin=apollo-home=/DELAYLOAD:{dll}");
                 }
             }
         }

@@ -85,7 +85,7 @@ pub(super) fn prepare(
     let status = (home.status.clone(), home.error);
     let (dpi, dark, icon) = (home.dpi, home.dark, home.icon as usize);
     std::thread::Builder::new()
-        .name("glyph-first-frame".into())
+        .name("apollo-first-frame".into())
         .spawn(move || unsafe {
             let mut scene = Home::new(library, dpi, icon as HICON, dark);
             scene.session = visit;

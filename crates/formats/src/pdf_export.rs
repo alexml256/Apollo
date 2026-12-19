@@ -1,6 +1,6 @@
 use std::{collections::HashMap, io::Write, ops::Range, path::Path};
 
-use glyph_document::{Alignment, Document, ImageType, Kind, List, Picture, Style};
+use apollo_document::{Alignment, Document, ImageType, Kind, List, Picture, Style};
 use krilla::{
     Document as Output,
     action::LinkAction,

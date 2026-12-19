@@ -1,9 +1,9 @@
-//! Experiments for choosing a layout and collaboration pipeline for Glyph.
+//! Experiments for choosing a layout and collaboration pipeline for Apollo.
 
-use glyph_document::{Kind, Paragraph};
+use apollo_document::{Kind, Paragraph};
 use parley::{FontContext, FontStyle, FontWeight, Layout, LayoutContext, StyleProperty};
 
-/// Builds a Parley layout directly from Glyph's UTF-8 style runs.
+/// Builds a Parley layout directly from Apollo's UTF-8 style runs.
 /// The desktop prototype shapes and paints its own interactive layout with GPUI.
 pub fn shape(
     fonts: &mut FontContext,

@@ -1,10 +1,18 @@
-# Glyph test report
+# Apollo test report
+
+## v0.2.0 rename checks
+
+The rename leaves the document engine unchanged. On Windows, the release workspace passes clippy with all targets and features and 50 tests in 18 test binaries, including four new tests for adopting the previous data folder and rejecting the previous container identifier. The nine browser suites pass in Chrome 158 and Firefox 153 against the offline build: library, previews, tabs, recovery, migration, Word, PDF, layout, and scale. Forced termination restores the edited draft, with the first durable checkpoint observed 0.271 s after the edit.
+
+A local check also confirms that Chrome and Firefox share browser storage between the two addresses of the hosted editor and between local files in different folders, so a browser library carries over without exporting.
+
+[Migration regression](../../tools/test_web_migration.cjs) · [Release candidates](https://github.com/alexml256/Apollo/actions/workflows/candidates.yml)
 
 ## v0.1.1 reliability checks
 
 The browser recovery suite exercises blocked or quota-limited IndexedDB, two tabs editing the same draft with a stale view of browser storage, metadata updates from stale cards, trash and deletion, unavailable locks, local storage write failures, and v0.1.0 migration through a browser restart. It also verifies that an unsaved in-memory revision remains downloadable. Windows checks the selected share attachment using normalized paths.
 
-The release candidate workflow records Windows, Ubuntu, Chrome, Edge, and Firefox results for the commit packaged in each run. [Browser recovery regression](../../tools/test_web_recovery.cjs) · [Release candidates](https://github.com/Overhumannn/Glyph/actions/workflows/candidates.yml)
+The release candidate workflow records Windows, Ubuntu, Chrome, Edge, and Firefox results for the commit packaged in each run. [Browser recovery regression](../../tools/test_web_recovery.cjs) · [Release candidates](https://github.com/alexml256/Apollo/actions/workflows/candidates.yml)
 
 ## v0.1.0 evidence
 
@@ -20,11 +28,11 @@ These results document the December 6, 2026 release checks.
 | Word and PDF | OOXML part preservation, reopening, safe refusal, Word edits, and full PDF comparison from LibreOffice | Of 33 original Word pages in LibreOffice, 32 matched pixel for pixel after a supported edit. Only the edited line changed on the other page. Public evidence gives aggregate results for private fixtures. |
 | Microsoft Word 16.0.19127 on Windows | Open a synthetic DOCX and the edited copy in a separate process on a private desktop and export both to PDF | Both had one table and one page. At 96 dpi, 477 pixels changed within one line. |
 | Transactions and undo | 4,096 generated replacement cycles and a case with identical Unicode text | Undo restored selection and the corresponding revision. The grouped edit remained one history step. |
-| Generated parser checks | 384 reproducible combinations of paragraphs, Unicode, formatting, ZIP compression, and truncation | Complete files round-tripped through DOCX, Glyph, and DOCX again. Truncated inputs were rejected. Longer, instrumented runs would quantify coverage. |
+| Generated parser checks | 384 reproducible combinations of paragraphs, Unicode, formatting, ZIP compression, and truncation | Complete files round-tripped through DOCX, Apollo, and DOCX again. Truncated inputs were rejected. Longer, instrumented runs would quantify coverage. |
 | Basic layout | Windows creates a table and updates header or footer text, with both operations recovered from the journal. Web checks a 2 × 3 table, cell editing, both page texts, undo, redo, and export. | Microsoft Word displayed the cells, header, and footer in the exported file. |
 | PDF in the browser | View and download the original, extract a text copy, and return to the original | The downloaded bytes matched the input. Navigation between the original and extracted text passed. |
 | Local package checks | Windows installer, portable ZIP, offline web package, and checksums | Rebuilding the web package from the source archive in the same environment produced a matching SHA-256. Clean installation and hosted packages have a separate CI workflow. |
 
-Remaining checks include power loss during a write, slow physical disks, long-running memory tests, physical 120 Hz output, physical printers, dialogs, and complete device input coverage. If both browser stores fail, Glyph reports that the user needs to download a copy to keep their draft.
+Remaining checks include power loss during a write, slow physical disks, long-running memory tests, physical 120 Hz output, physical printers, dialogs, and complete device input coverage. If both browser stores fail, Apollo reports that the user needs to download a copy to keep their draft.
 
 [Release evidence](data/release-evidence.json) · [Word tests](../../crates/formats/tests/word_preservation.rs) · [Generated format checks](../../crates/formats/tests/format_properties.rs) · [Windows recovery test](../../tools/test_crash_windows.py) · [Word rendering test](../../tools/verify_word_windows.py) · [Disk-full test](../../tools/test_low_space_linux.sh) · [CI checks](../../.github/workflows/checks.yml)

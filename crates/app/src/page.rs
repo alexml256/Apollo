@@ -1,6 +1,6 @@
 use std::{collections::HashMap, ops::Range, rc::Rc, sync::Arc};
 
-use glyph_document::{Alignment, BlockId, Document, Kind, List, PageSetup, Paragraph, Position};
+use apollo_document::{Alignment, BlockId, Document, Kind, List, PageSetup, Paragraph, Position};
 use gpui::{
     App, Bounds, Corners, ElementInputHandler, Entity, FontStyle, FontWeight, IntoElement, Pixels,
     Point, RenderImage, ShapedLine, StrikethroughStyle, Styled, TextAlign, TextRun, UnderlineStyle,
@@ -683,8 +683,8 @@ pub(crate) fn list_marker(list: List, number: usize) -> Option<String> {
     })
 }
 
-fn paragraph_image(picture: &glyph_document::Picture) -> ParagraphImage {
-    let frame = glyph_formats::decode_image(picture).ok().map(|image| {
+fn paragraph_image(picture: &apollo_document::Picture) -> ParagraphImage {
+    let frame = apollo_formats::decode_image(picture).ok().map(|image| {
         let mut bitmap = image.thumbnail(1480, 1480).into_rgba8();
         for pixel in bitmap.pixels_mut() {
             pixel.0.swap(0, 2);

@@ -8,8 +8,8 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
+use apollo_document::{Document, Kind};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use glyph_document::{Document, Kind};
 use serde::{Deserialize, Serialize};
 
 use crate::theme::Appearance;
@@ -24,6 +24,15 @@ const CARD_MIN: i32 = 192;
 
 pub(crate) fn grid_columns(width: i32) -> i32 {
     ((width + CARD_GAP) / (CARD_MIN + CARD_GAP)).clamp(1, 5)
+}
+
+/// The folder that holds the library index and the tab guides. Callers that
+/// select an index with `APOLLO_LIBRARY_PATH` keep the user's folder untouched.
+pub(crate) fn library_dir() -> Option<PathBuf> {
+    if std::env::var_os("APOLLO_LIBRARY_PATH").is_some() {
+        return None;
+    }
+    dirs::data_local_dir().map(|base| crate::recovery_paths::adopt(&base))
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -196,7 +205,7 @@ pub(crate) struct Thumbnail {
 }
 
 impl Thumbnail {
-    fn new(page: glyph_formats::PdfPage) -> Self {
+    fn new(page: apollo_formats::PdfPage) -> Self {
         Self {
             width: page.width,
             height: page.height,
@@ -271,7 +280,7 @@ impl Preview {
     pub(crate) fn read_path(path: &Path) -> Option<Self> {
         if let Some(extension) = path.extension().and_then(|s| s.to_str()) {
             if extension.eq_ignore_ascii_case("pdf") {
-                let pdf = glyph_formats::Pdf::open_path(path).ok()?;
+                let pdf = apollo_formats::Pdf::open_path(path).ok()?;
                 let page = pdf.thumbnail().ok();
                 let mut preview = Self {
                     title: String::new(),
@@ -289,9 +298,9 @@ impl Preview {
                 return Self::text_file(path);
             }
         }
-        let (document, _) = glyph_formats::open_editable(path).ok()?;
+        let (document, _) = apollo_formats::open_editable(path).ok()?;
         let mut preview = Self::from_document(&document);
-        preview.thumbnail = glyph_formats::document_preview(&document)
+        preview.thumbnail = apollo_formats::document_preview(&document)
             .ok()
             .map(|page| Arc::new(Thumbnail::new(page)));
         Some(preview)
@@ -354,9 +363,9 @@ impl Library {
         }
     }
     pub(crate) fn open() -> (Self, Option<Writer>) {
-        let path = std::env::var_os("GLYPH_LIBRARY_PATH")
+        let path = std::env::var_os("APOLLO_LIBRARY_PATH")
             .map(PathBuf::from)
-            .or_else(|| dirs::data_local_dir().map(|dir| dir.join("Glyph").join("library.json")));
+            .or_else(|| library_dir().map(|dir| dir.join("library.json")));
         let mut library = Self {
             data: LibraryData::default(),
             previews: HashMap::new(),
@@ -464,7 +473,7 @@ impl Writer {
     fn new(path: PathBuf, error: Arc<Mutex<Option<String>>>) -> io::Result<Self> {
         let (sender, receiver) = mpsc::channel::<Option<LibraryData>>();
         let worker = thread::Builder::new()
-            .name("glyph-library".into())
+            .name("apollo-library".into())
             .spawn(move || {
                 while let Ok(Some(mut latest)) = receiver.recv() {
                     let mut shutdown = false;
@@ -532,14 +541,14 @@ fn write(path: &Path, data: &LibraryData) -> io::Result<()> {
     // The writer operates off the UI thread and keeps the last complete snapshot.
     #[cfg(windows)]
     for delay in [8, 16, 32, 64, 128, 256] {
-        match glyph_storage::save_metadata(path, &bytes) {
+        match apollo_storage::save_metadata(path, &bytes) {
             Err(error) if matches!(error.raw_os_error(), Some(5 | 32 | 33)) => {
                 thread::sleep(std::time::Duration::from_millis(delay))
             }
             result => return result,
         }
     }
-    glyph_storage::save_metadata(path, &bytes)
+    apollo_storage::save_metadata(path, &bytes)
 }
 
 fn now() -> u64 {
@@ -634,8 +643,8 @@ mod tests {
 
     #[test]
     fn reopening_moves_a_document_to_the_front_and_preserves_its_star() {
-        let a = PathBuf::from("alpha.glyph");
-        let b = PathBuf::from("beta.glyph");
+        let a = PathBuf::from("alpha.apollo");
+        let b = PathBuf::from("beta.apollo");
         let mut data = LibraryData::default();
         data.record(a.clone(), 1);
         data.entries[0].starred = true;
@@ -655,7 +664,7 @@ mod tests {
         let index = dir.path().join("library.json");
         let writer = Writer::new(index.clone(), Arc::new(Mutex::new(None))).unwrap();
         let mut data = LibraryData::default();
-        let document = dir.path().join("Letter.glyph");
+        let document = dir.path().join("Letter.apollo");
         data.record(document.clone(), 42);
         writer.sender.send(Some(data.clone())).unwrap();
         data.appearance = Appearance::Cyberpunk;

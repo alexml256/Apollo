@@ -1,6 +1,6 @@
-# Contributing to Glyph
+# Contributing to Apollo
 
-Build Glyph with Rust 1.96 and the platform dependencies in the [developer guide](docs/development/build-from-source.md). Format or persistence changes should include an isolated regression using synthetic files that the project can distribute.
+Build Apollo with Rust 1.96 and the platform dependencies in the [developer guide](docs/development/build-from-source.md). Format or persistence changes should include an isolated regression using synthetic files that the project can distribute.
 
 ~~~sh
 cargo fmt --all -- --check

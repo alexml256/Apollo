@@ -1,6 +1,6 @@
 use std::ops::Range;
 
-use glyph_document::Selection;
+use apollo_document::Selection;
 use gpui::{Context, Window, point, px};
 
 use crate::{Workspace, controls::Menu, input::from_utf16};

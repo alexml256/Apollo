@@ -1,10 +1,10 @@
 //! In-memory file conversion for the standalone browser editor.
 use std::{cell::RefCell, error::Error, io::Cursor};
 
-use glyph_document::{Document, Editor, LiteralQuery, TabbedEditor};
+use apollo_document::{Document, Editor, LiteralQuery, TabbedEditor};
 
 thread_local! {
-    static TAB_GUIDES: RefCell<Vec<glyph_document::ImportTabGuide>> = const { RefCell::new(Vec::new()) };
+    static TAB_GUIDES: RefCell<Vec<apollo_document::ImportTabGuide>> = const { RefCell::new(Vec::new()) };
     static BUFFER: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
 }
 
@@ -46,24 +46,24 @@ pub extern "C" fn convert(operation: u32) -> bool {
 fn convert_file(operation: u32, input: &[u8]) -> Result<Vec<u8>, Box<dyn Error>> {
     let mut word_warnings = None;
     let mut doc = match operation {
-        1 => glyph_storage::decode(input)?,
+        1 => apollo_storage::decode(input)?,
         2 | 10 => {
-            let (doc, warnings) = glyph_formats::import_docx_with_warnings(input)?;
+            let (doc, warnings) = apollo_formats::import_docx_with_warnings(input)?;
             if operation == 10 {
                 word_warnings = Some(warnings);
             }
             doc
         }
-        3 => glyph_formats::import_legacy_word(input)?,
-        4 => glyph_formats::import_pdf_text(input)?,
+        3 => apollo_formats::import_legacy_word(input)?,
+        4 => apollo_formats::import_pdf_text(input)?,
         5 => Document::from_text(std::str::from_utf8(input)?.trim_start_matches('\u{feff}')),
         6 | 7 => {
             let doc: Document = serde_json::from_slice(input)?;
             let mut writer = Cursor::new(Vec::new());
             if operation == 6 {
-                glyph_storage::encode(&mut writer, &doc)?;
+                apollo_storage::encode(&mut writer, &doc)?;
             } else {
-                glyph_formats::write_docx(&mut writer, &doc)?;
+                apollo_formats::write_docx(&mut writer, &doc)?;
             }
             return Ok(writer.into_inner());
         }
@@ -78,18 +78,18 @@ fn convert_file(operation: u32, input: &[u8]) -> Result<Vec<u8>, Box<dyn Error>>
         9 => serde_json::from_slice(input)?,
         11 => {
             let doc = serde_json::from_slice(input)?;
-            return Ok(serde_json::to_vec(&glyph_formats::inspect_word_layout(
+            return Ok(serde_json::to_vec(&apollo_formats::inspect_word_layout(
                 &doc,
             )?)?);
         }
         12 => {
             let (doc, change) = serde_json::from_slice(input)?;
-            return Ok(serde_json::to_vec(&glyph_formats::change_word_layout(
+            return Ok(serde_json::to_vec(&apollo_formats::change_word_layout(
                 &doc, change,
             )?)?);
         }
         13 => return search_document(input),
-        15 => return Ok(glyph_formats::pdf_preview_png(input.to_vec())?),
+        15 => return Ok(apollo_formats::pdf_preview_png(input.to_vec())?),
         14 => {
             let (doc, query, replacement): (Document, String, String) =
                 serde_json::from_slice(input)?;

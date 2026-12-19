@@ -1,4 +1,4 @@
-//! Windows shortcut entry. The editable window runs from the adjacent standalone Glyph.
+//! Windows shortcut entry. The editable window runs from the adjacent standalone Apollo.
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 #[cfg(windows)]
@@ -60,7 +60,7 @@ fn main() {
         return;
     }
     let result = std::env::current_exe().and_then(|current| {
-        let mut command = std::process::Command::new(current.with_file_name("Glyph.exe"));
+        let mut command = std::process::Command::new(current.with_file_name("Apollo.exe"));
         if let Some(p) = placement {
             command.env(windows_home::Placement::ENV, p.to_string());
         }
@@ -81,7 +81,7 @@ fn main() {
     if let Err(error) = result {
         use windows_sys::Win32::UI::WindowsAndMessaging::{MB_ICONERROR, MB_OK, MessageBoxW};
         let text: Vec<u16> = format!(
-            "Could not open the Glyph editor. Keep Glyph.exe beside this application.\n\n{error}"
+            "Could not open the Apollo editor. Keep Apollo.exe beside this application.\n\n{error}"
         )
         .encode_utf16()
         .chain(Some(0))
@@ -90,7 +90,7 @@ fn main() {
             MessageBoxW(
                 std::ptr::null_mut(),
                 text.as_ptr(),
-                windows_sys::w!("Glyph"),
+                windows_sys::w!("Apollo"),
                 MB_OK | MB_ICONERROR,
             );
         }
@@ -99,5 +99,5 @@ fn main() {
 
 #[cfg(not(windows))]
 fn main() {
-    eprintln!("Run glyph for this platform.");
+    eprintln!("Run apollo for this platform.");
 }

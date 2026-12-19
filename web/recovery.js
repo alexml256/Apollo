@@ -1,8 +1,8 @@
 "use strict";
 
-const draftPrefix = "glyph.recovery.v2.";
-const legacyDraftPrefix = "glyph.recovery.v1.";
-const recoveryMetadataPrefix = "glyph.recovery.metadata.v2.";
+const draftPrefix = "apollo.recovery.v2.";
+const legacyDraftPrefix = "apollo.recovery.v1.";
+const recoveryMetadataPrefix = "apollo.recovery.metadata.v2.";
 const memoryWarning = "Browser storage is unavailable. Download a copy to keep this draft.";
 const metadataFields = ["title","starred","hidden","trashed","time"];
 
@@ -71,7 +71,7 @@ const readRecoveryEntry = id => readRecoveryEntries().get(id);
 async function withRecoveryLock(action, unavailable) {
   let entered = false;
   try {
-    if (navigator.locks) return await navigator.locks.request("glyph.recovery",() => {
+    if (navigator.locks) return await navigator.locks.request("apollo.recovery",() => {
       entered = true;
       return action();
     });

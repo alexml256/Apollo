@@ -1,6 +1,6 @@
 //! Incremental recovery. Immutable paragraph objects precede alternating, atomic manifests.
 //! OS file locks separate active editors from sessions abandoned by a crashed process.
-use glyph_document::{BlockId, Document, DocumentLayout, Paragraph, WordSource};
+use apollo_document::{BlockId, Document, DocumentLayout, Paragraph, WordSource};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use sha2::{Digest, Sha256};
 use std::{

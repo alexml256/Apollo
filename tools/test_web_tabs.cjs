@@ -6,7 +6,7 @@ const {pathToFileURL} = require("node:url");
 const {browserType, offlinePage} = require("./test_offline.cjs");
 
 async function main() {
-  const browser = await browserType.launch({headless:true, executablePath:process.env.GLYPH_TEST_BROWSER || undefined});
+  const browser = await browserType.launch({headless:true, executablePath:process.env.APOLLO_TEST_BROWSER || undefined});
   try {
     const page = await offlinePage(browser,{viewport:{width:1150,height:800}});
     const errors = [];
@@ -46,7 +46,7 @@ async function main() {
     await search.press("Enter");
     await page.locator(".tab-row.current .tab-link").filter({hasText:"План"}).waitFor();
     assert.equal(await page.locator("#tab-filter").inputValue(),"");
-    await page.waitForFunction(() => CSS.highlights.get("glyph-match")?.values().next().value.toString() === "Пример");
+    await page.waitForFunction(() => CSS.highlights.get("apollo-match")?.values().next().value.toString() === "Пример");
     await search.press("Enter");
     await page.locator(".tab-row.current .tab-link").filter({hasText:"Заметки"}).waitFor();
     await search.press("Shift+Enter");
@@ -64,10 +64,10 @@ async function main() {
     const downloaded = page.waitForEvent("download");
     await page.locator("#download").click();
     const download = await downloaded;
-    assert.ok(download.suggestedFilename().endsWith(".glyph"));
+    assert.ok(download.suggestedFilename().endsWith(".apollo"));
     const file = await download.path();
     if (process.argv[3]) await fs.copyFile(file,process.argv[3]);
-    await page.locator("#file").setInputFiles({name:"Из браузера.glyph",mimeType:"application/octet-stream",buffer:await fs.readFile(file)});
+    await page.locator("#file").setInputFiles({name:"Из браузера.apollo",mimeType:"application/octet-stream",buffer:await fs.readFile(file)});
     await page.waitForFunction(() => document.querySelector("#title").value === "Из браузера");
     assert.deepEqual(await tabs.allTextContents(),["План","Заметки","Черновик"]);
     assert.equal(await page.locator(".tab-row.current .tab-link").innerText(),"Черновик");
@@ -85,7 +85,7 @@ async function main() {
     await open("Find in document").click();
     await page.locator("#find-scope").selectOption("all");
     await search.fill("проверка"); await search.press("Enter");
-    await page.waitForFunction(() => CSS.highlights.get("glyph-match")?.values().next().value?.toString()==="Проверка");
+    await page.waitForFunction(() => CSS.highlights.get("apollo-match")?.values().next().value?.toString()==="Проверка");
     await search.fill("из второй");
     await page.locator("#find-results .find-hit").filter({hasText:"из второй"}).waitFor();
     await page.locator("#replace-all").evaluate(button => { button.closest("details").open = true; });
@@ -125,7 +125,7 @@ async function main() {
       }
     }
     assert.deepEqual(errors,[]);
-    console.log("Offline tabs, both searches, per-tab undo, library and Glyph round trips, print, mobile and palette passed.");
+    console.log("Offline tabs, both searches, per-tab undo, library and Apollo round trips, print, mobile and palette passed.");
   } finally { await browser.close(); }
 }
 main().catch(e => { console.error(e); process.exitCode=1; });

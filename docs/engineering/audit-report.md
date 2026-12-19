@@ -5,8 +5,8 @@ The v0.1.0 scope is local editing on Windows, Ubuntu, and supported browsers. Th
 | Area | Fix or result |
 | --- | --- |
 | Word repackaging | Modify the relevant XML, copy the remaining archive parts, and verify the output by importing it again. A conflicting edit leaves the destination intact. |
-| Word source in a saved Glyph file | Schema v6 keeps the OOXML package and paragraph mapping, including documents with nested tabs. |
-| Tab names after Word export | Glyph writes explicit navigation to a custom XML part. On reopening, it checks the content fingerprint before restoring the tab boundaries. |
+| Word source in a saved Apollo file | Schema v6 keeps the OOXML package and paragraph mapping, including documents with nested tabs. |
+| Tab names after Word export | Apollo writes explicit navigation to a custom XML part. On reopening, it checks the content fingerprint before restoring the tab boundaries. |
 | Unsaved edits on Windows | Incremental objects, two validated checkpoints, an owner lock, and automatic draft reopening protect edits after a crash. |
 | Edits during a manual save | Completion checks the editor revision and leaves newer changes queued for save. |
 | IndexedDB unavailable or over quota | The browser tries a second local store and reports when edits are held only in memory. |

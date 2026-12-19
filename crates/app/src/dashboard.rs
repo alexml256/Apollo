@@ -214,7 +214,7 @@ impl Workspace {
             .flex()
             .flex_col()
             .gap(px(5.))
-            .children(sections.into_iter().map(|(section, glyph)| {
+            .children(sections.into_iter().map(|(section, mark)| {
                 let selected = current == section;
                 command(("library-nav", section as usize), theme, selected, true)
                     .h(px(38.))
@@ -226,7 +226,7 @@ impl Workspace {
                         FontWeight::NORMAL
                     })
                     .child(icon(
-                        glyph,
+                        mark,
                         if selected { theme.accent } else { theme.muted },
                     ))
                     .when(compact, |button| button.justify_center())
@@ -251,7 +251,7 @@ impl Workspace {
         let open = action(
             "quick-open",
             "Open or import",
-            "Word, PDF, Glyph or text",
+            "Word, PDF, Apollo or text",
             Icon::Upload,
             theme,
             false,
@@ -279,7 +279,7 @@ impl Workspace {
             .children(
                 [(false, Icon::Grid), (true, Icon::List)]
                     .into_iter()
-                    .map(|(list, glyph)| {
+                    .map(|(list, mark)| {
                         let selected = self.library.data.list_view == list;
                         command(("library-view", u64::from(list)), theme, selected, true)
                             .w(px(29.))
@@ -287,7 +287,7 @@ impl Workspace {
                             .px_0()
                             .justify_center()
                             .child(icon(
-                                glyph,
+                                mark,
                                 if selected { theme.accent } else { theme.muted },
                             ))
                             .on_click(cx.listener(move |view, _, _, cx| {
@@ -313,7 +313,7 @@ impl Workspace {
         } else {
             (
                 "No documents here yet",
-                "Open or save a Glyph document to add it to your library.",
+                "Open or save an Apollo document to add it to your library.",
             )
         };
         div()
@@ -585,7 +585,7 @@ fn action(
     id: &'static str,
     title: &'static str,
     detail: &'static str,
-    glyph: Icon,
+    mark: Icon,
     theme: Theme,
     primary: bool,
     enabled: bool,
@@ -602,7 +602,7 @@ fn action(
         .bg(rgb(background))
         .border_1()
         .border_color(rgb(border))
-        .child(theme_icon(glyph, theme))
+        .child(theme_icon(mark, theme))
         .child(
             div()
                 .flex()
@@ -624,7 +624,7 @@ fn action(
         )
 }
 
-fn theme_icon(glyph: Icon, theme: Theme) -> Div {
+fn theme_icon(mark: Icon, theme: Theme) -> Div {
     div()
         .size(px(32.))
         .flex_shrink_0()
@@ -633,7 +633,7 @@ fn theme_icon(glyph: Icon, theme: Theme) -> Div {
         .items_center()
         .justify_center()
         .bg(rgb(theme.tint))
-        .child(icon(glyph, theme.accent))
+        .child(icon(mark, theme.accent))
 }
 
 fn page_preview(preview: Option<&Preview>, width: Pixels, theme: Theme) -> Div {

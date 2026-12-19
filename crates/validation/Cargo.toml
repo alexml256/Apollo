@@ -1,6 +1,6 @@
 [package]
-name = "glyph-validation"
-description = "Glyph text layout and collaboration experiments"
+name = "apollo-validation"
+description = "Apollo text layout and collaboration experiments"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,11 +8,11 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
-glyph-document.workspace = true
+apollo-document.workspace = true
 parley = "=0.14.0"
 
 [dev-dependencies]
-glyph-storage.workspace = true
+apollo-storage.workspace = true
 criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
 tempfile = "3.27"
 yrs = "=0.28.2"

@@ -1,6 +1,6 @@
 //! Apply edits to the Word main part while retaining the original package.
+use apollo_document::{Document, Paragraph, Style, WordSource};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use glyph_document::{Document, Paragraph, Style, WordSource};
 use roxmltree::{Document as Xml, Node};
 use std::{
     collections::HashMap,
@@ -76,7 +76,7 @@ fn runs(p: &Paragraph) -> Vec<(Range<usize>, Style)> {
         .collect()
 }
 
-// Keep original run properties, including properties unknown to Glyph. Override only changed properties.
+// Keep original run properties, including properties unknown to Apollo. Override only changed properties.
 fn styled_runs(
     xml: &str,
     run: Element<'_>,

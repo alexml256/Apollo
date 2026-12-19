@@ -178,7 +178,14 @@ impl Home {
         unsafe {
             DrawIconEx(dc, 22, 14, icon, 32, 32, 0, null_mut(), DI_NORMAL);
         }
-        c.label("Glyph", Area::new(62, 6, 125, 48), 23, true, t.ink, DT_LEFT);
+        c.label(
+            "Apollo",
+            Area::new(62, 6, 125, 48),
+            23,
+            true,
+            t.ink,
+            DT_LEFT,
+        );
         let search = Self::search_area(width);
         if self.session.resume {
             let back = Area::new(search.x - 145, 14, 135, 34);
@@ -285,7 +292,7 @@ impl Home {
                 ("New document", "Start with a blank page", "+ ", Target::New),
                 (
                     "Open or import",
-                    "Word, PDF, Glyph or text",
+                    "Word, PDF, Apollo or text",
                     "↥",
                     Target::Open,
                 ),

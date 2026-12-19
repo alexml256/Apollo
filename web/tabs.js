@@ -88,7 +88,7 @@ function switchTab(index, remember=true) {
   bookmark = null;
   painted = null;
   currentHit = null;
-  globalThis.CSS?.highlights?.delete("glyph-match");
+  globalThis.CSS?.highlights?.delete("apollo-match");
   docTabs.mount();
   $("desk").scrollTop = docTabs.current.scroll;
   if (remember && docTabs.explicit) changed(false);
@@ -212,7 +212,7 @@ function renderTabList() {
 }
 function tabsEdited() {
   docTabs.current.dirty = true; docTabs.searchCache = null; currentHit = null;
-  globalThis.CSS?.highlights?.delete("glyph-match");
+  globalThis.CSS?.highlights?.delete("apollo-match");
   cancelAnimationFrame(outlineFrame);
   outlineFrame = requestAnimationFrame(() => {
     if (active?.type !== "document") return;
@@ -332,7 +332,7 @@ function showHit(hit) {
   const range = rangeFor(hit);
   if (!range) return;
   currentHit = hit; selectRange(range);
-  if (globalThis.CSS?.highlights) CSS.highlights.set("glyph-match",new Highlight(range));
+  if (globalThis.CSS?.highlights) CSS.highlights.set("apollo-match",new Highlight(range));
   (range.startContainer.parentElement || sheet).scrollIntoView({block:"nearest"});
   $("find-query").focus({preventScroll:true});
   renderFind();
@@ -370,7 +370,7 @@ function findText() {
 }
 function closeFind(focus=true) {
   $("find-bar").hidden = true; currentHit = null;
-  globalThis.CSS?.highlights?.delete("glyph-match");
+  globalThis.CSS?.highlights?.delete("apollo-match");
   if (focus) restore();
 }
 async function replaceDocumentMatches() {

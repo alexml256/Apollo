@@ -17,20 +17,21 @@ def main():
     if args.wasm is None:
         import sys
         subprocess.run([sys.executable, str(root / "tools/release_env.py"), "wasm32-wasip1",
-                        "-p", "glyph-web", "--target-dir", str(target)], cwd=root, check=True)
-    wasm = (args.wasm or (target / "wasm32-wasip1/release/glyph_web.wasm")).read_bytes()
+                        "-p", "apollo-web", "--target-dir", str(target)], cwd=root, check=True)
+    wasm = (args.wasm or (target / "wasm32-wasip1/release/apollo_web.wasm")).read_bytes()
     if not wasm.startswith(b"\0asm"):
         parser.error("invalid WASM module")
     html = (web / "index.html").read_text(encoding="utf-8")
-    for mark in ("glyph-mark.png", "glyph-mark-dark.png"):
-        asset = "assets/branding/" + mark
-        logo = base64.b64encode((root / asset).read_bytes()).decode("ascii")
-        html = html.replace("../" + asset, "data:image/png;base64," + logo)
+    for asset, mime in (("apollo-mark.png", "image/png"), ("apollo-mark-dark.png", "image/png"),
+                        ("apollo-favicon.ico", "image/x-icon")):
+        resource = "assets/branding/" + asset
+        data = base64.b64encode((root / resource).read_bytes()).decode("ascii")
+        html = html.replace("../" + resource, "data:" + mime + ";base64," + data)
     css = (web / "styles.css").read_text(encoding="utf-8")
     html = html.replace('<link rel="stylesheet" href="styles.css">', "<style>" + css + "</style>")
-    engine = 'const GLYPH_ENGINE = "' + base64.b64encode(wasm).decode("ascii") + '";'
+    engine = 'const APOLLO_ENGINE = "' + base64.b64encode(wasm).decode("ascii") + '";'
     html = html.replace('<script src="engine.js"></script>', "<script>" + engine + "</script>")
-    for script in ("codec.js", "model.js", "preview.js", "library.js", "tabs.js", "recovery.js", "word_layout.js", "app.js"):
+    for script in ("codec.js", "model.js", "migrate.js", "preview.js", "library.js", "tabs.js", "recovery.js", "word_layout.js", "app.js"):
         code = (web / script).read_text(encoding="utf-8")
         html = html.replace(f'<script src="{script}"></script>', "<script>" + code + "</script>")
     args.output.parent.mkdir(parents=True, exist_ok=True)

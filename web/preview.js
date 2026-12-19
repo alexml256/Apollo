@@ -105,7 +105,7 @@ async function drawPreviews() {
         if (!model || !node.isConnected || $("library").hidden) continue;
         if (item.type === "pdf") {
           const bytes = model instanceof Uint8Array ? model.slice() : new Uint8Array(model.slice(0));
-          const png = await glyphCodec(15,bytes);
+          const png = await apolloCodec(15,bytes);
           if (!node.isConnected || $("library").hidden) continue;
           const image = document.createElement("img");
           image.className = "thumb-image";

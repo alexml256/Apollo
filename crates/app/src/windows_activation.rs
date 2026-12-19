@@ -1,9 +1,9 @@
-//! Reopening the shortcut returns to the user's existing Glyph window.
+//! Reopening the shortcut returns to the user's existing Apollo window.
 use windows_sys::Win32::{
     Foundation::{HWND, LPARAM},
     UI::WindowsAndMessaging::*,
 };
-const PROPERTY: *const u16 = windows_sys::w!("Glyph.DocumentEditor.MainWindow.1");
+const PROPERTY: *const u16 = windows_sys::w!("Apollo.DocumentEditor.MainWindow.1");
 
 pub(crate) fn register(hwnd: HWND) {
     unsafe {

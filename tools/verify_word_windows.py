@@ -16,7 +16,7 @@ args=args_parser.parse_args()
 office=Path(os.environ["ProgramFiles"])/"Microsoft Office/root/Office16/WINWORD.EXE"
 out=args.output.resolve()
 out.mkdir(exist_ok=True,parents=True)
-with Desktop() as desktop, tempfile.TemporaryDirectory(prefix="glyph-word-") as tmp:
+with Desktop() as desktop, tempfile.TemporaryDirectory(prefix="apollo-word-") as tmp:
     proc=Session(office,Path(tmp),["/x","/a","/q","/w"],desktop=desktop)
     app=None
     try:

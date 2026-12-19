@@ -4,17 +4,17 @@ use std::{
     sync::Arc,
 };
 
-use glyph_document::{
+use apollo_document::{
     Alignment, Document, Editor, Kind, List, Paragraph, ParagraphFormat, Selection, Style,
 };
-use glyph_formats::{FormatError, Opened, export_docx, export_pdf, import_image, open};
+use apollo_formats::{FormatError, Opened, export_docx, export_pdf, import_image, open};
 use tempfile::tempdir;
 use zip::{CompressionMethod, ZipWriter, write::SimpleFileOptions};
 
 #[test]
 fn positioned_pdf_words_preserve_paragraphs_paper_and_blank_pages() {
     let doc =
-        glyph_formats::import_pdf_text(include_bytes!("fixtures/positioned-words.pdf")).unwrap();
+        apollo_formats::import_pdf_text(include_bytes!("fixtures/positioned-words.pdf")).unwrap();
     let text = doc.blocks().iter().map(|p| p.text()).collect::<Vec<_>>();
     assert_eq!(
         text,
@@ -38,11 +38,11 @@ fn positioned_pdf_words_preserve_paragraphs_paper_and_blank_pages() {
     let dir = tempdir().unwrap();
     let word = dir.path().join("layout.docx");
     export_docx(&word, &doc, false).unwrap();
-    let (word_copy, _) = glyph_formats::import_docx(&fs::read(word).unwrap()).unwrap();
+    let (word_copy, _) = apollo_formats::import_docx(&fs::read(word).unwrap()).unwrap();
     assert_eq!(word_copy.page_setup(), doc.page_setup());
     assert_eq!(word_copy.blocks()[2].format(), doc.blocks()[2].format());
     assert_eq!(word_copy.plain_text(), doc.plain_text());
-    let pdf = glyph_formats::layout_pdf(&doc).unwrap();
+    let pdf = apollo_formats::layout_pdf(&doc).unwrap();
     assert_eq!(pdf.page_count(), 3);
 }
 
@@ -99,7 +99,7 @@ fn restarted_word_sections_after_an_empty_cover_are_sibling_tabs() {
         zip.start_file("word/document.xml", SimpleFileOptions::default())
             .unwrap();
         write!(zip, r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>{body}</w:body></w:document>"#).unwrap();
-        glyph_formats::import_docx(&zip.finish().unwrap().into_inner())
+        apollo_formats::import_docx(&zip.finish().unwrap().into_inner())
             .unwrap()
             .0
     };
@@ -231,10 +231,10 @@ fn editing_a_word_keeps_mixed_sizes_through_undo_and_both_file_formats() {
     editor.redo();
     assert_eq!(editor.document(), &edited);
 
-    let native = dir.path().join("sizes.glyph");
-    glyph_storage::save(&native, editor.document(), false).unwrap();
-    let Opened::Glyph(saved) = open(&native).unwrap() else {
-        panic!("expected Glyph document")
+    let native = dir.path().join("sizes.apollo");
+    apollo_storage::save(&native, editor.document(), false).unwrap();
+    let Opened::Apollo(saved) = open(&native).unwrap() else {
+        panic!("expected Apollo document")
     };
     assert_eq!(saved, edited);
     let word = dir.path().join("sizes.docx");

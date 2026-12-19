@@ -1,15 +1,15 @@
 use std::{fs::File, io::Write};
 
-use glyph_document::{Document, Kind, Paragraph, Style};
-use glyph_storage::{StorageError, import_text, open, save};
+use apollo_document::{Document, Kind, Paragraph, Style};
+use apollo_storage::{StorageError, import_text, open, save};
 use tempfile::tempdir;
 use zip::{CompressionMethod, ZipWriter, write::SimpleFileOptions};
 
 #[test]
 fn tabbed_file_keeps_pages_styles_selection_and_search_boundaries() {
-    use glyph_document::{Editor, PageSetup, Selection, TabbedEditor};
+    use apollo_document::{Editor, PageSetup, Selection, TabbedEditor};
     let room = tempdir().unwrap();
-    let path = room.path().join("Книга.glyph");
+    let path = room.path().join("Книга.apollo");
     let strong = Style {
         bold: true,
         ..Default::default()
@@ -72,7 +72,7 @@ fn tabbed_file_keeps_pages_styles_selection_and_search_boundaries() {
 
 #[test]
 fn nested_tabs_keep_order_and_contents_after_inserting_into_an_earlier_parent() {
-    use glyph_document::{Editor, TabbedEditor};
+    use apollo_document::{Editor, TabbedEditor};
     let mut book = TabbedEditor::new(Editor::new(Document::from_text("Cover")).unwrap());
     book.add_tab();
     book.replace("Other root");
@@ -86,7 +86,7 @@ fn nested_tabs_keep_order_and_contents_after_inserting_into_an_earlier_parent() 
     book.replace("Second child");
     let doc = book.snapshot();
     let temp = tempdir().unwrap();
-    let path = temp.path().join("nested.glyph");
+    let path = temp.path().join("nested.apollo");
     save(&path, &doc, false).unwrap();
     let read = open(&path).unwrap();
     assert_eq!(doc, read);
@@ -110,7 +110,7 @@ fn nested_tabs_keep_order_and_contents_after_inserting_into_an_earlier_parent() 
 
 #[test]
 fn invalid_tab_boundaries_names_and_active_identity_are_rejected() {
-    use glyph_document::{Editor, TabbedEditor};
+    use apollo_document::{Editor, TabbedEditor};
     let mut book = TabbedEditor::new(Editor::new(Document::from_text("one")).unwrap());
     book.add_tab();
     let doc = serde_json::to_value(book.snapshot()).unwrap();
@@ -141,7 +141,7 @@ fn invalid_tab_boundaries_names_and_active_identity_are_rejected() {
 #[test]
 fn round_trip_keeps_styles_and_ids_and_supports_replacement() {
     let room = tempdir().unwrap();
-    let path = room.path().join("Создание.glyph");
+    let path = room.path().join("Создание.apollo");
     let paragraph = Paragraph::new(
         Kind::Heading1,
         &[
@@ -185,9 +185,9 @@ fn refuses_to_write_over_an_import_source() {
 }
 
 #[test]
-fn rejects_non_glyph_and_invalid_schema_data() {
+fn rejects_non_apollo_and_invalid_schema_data() {
     let room = tempdir().unwrap();
-    let path = room.path().join("bad.glyph");
+    let path = room.path().join("bad.apollo");
     std::fs::write(&path, b"not a zip").unwrap();
     assert!(open(&path).is_err());
     write_archive(&path, 1, "document.json", br#"{"blocks":[]}"#);
@@ -203,9 +203,27 @@ fn rejects_non_glyph_and_invalid_schema_data() {
 }
 
 #[test]
+fn rejects_the_name_and_extension_of_the_previous_release() {
+    let room = tempdir().unwrap();
+    let path = room.path().join("previous.apollo");
+    let mut zip = ZipWriter::new(File::create(&path).unwrap());
+    let options = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
+    zip.start_file("manifest.json", options).unwrap();
+    write!(zip, r#"{{"format":"glyph-document","version":1}}"#).unwrap();
+    zip.finish().unwrap();
+    assert!(matches!(open(&path), Err(StorageError::InvalidContainer)));
+    let document = Document::from_text("Hello");
+    assert!(matches!(
+        save(&room.path().join("copy.glyph"), &document, true),
+        Err(StorageError::Extension)
+    ));
+    assert!(!room.path().join("copy.glyph").exists());
+}
+
+#[test]
 fn reads_version_one_documents_and_preserves_their_formatting_on_save() {
     let room = tempdir().unwrap();
-    let path = room.path().join("old.glyph");
+    let path = room.path().join("old.apollo");
     let body = br#"{"blocks":[{"id":"706e2d7f-4756-42a9-bdf4-f8dc141957a3","kind":"body","text":"Hello","runs":[{"end":5,"style":{"bold":true,"italic":false,"underline":false}}]}]}"#;
     write_archive(&path, 1, "document.json", body);
     let document = open(&path).unwrap();
@@ -219,7 +237,7 @@ fn write_archive(path: &std::path::Path, version: u32, member: &str, bytes: &[u8
     let mut zip = ZipWriter::new(File::create(path).unwrap());
     let options = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
     zip.start_file("manifest.json", options).unwrap();
-    write!(zip, r#"{{"format":"glyph-document","version":{version}}}"#).unwrap();
+    write!(zip, r#"{{"format":"apollo-document","version":{version}}}"#).unwrap();
     zip.start_file(member, options).unwrap();
     zip.write_all(bytes).unwrap();
     zip.finish().unwrap();

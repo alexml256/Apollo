@@ -1,7 +1,7 @@
 use std::io::Cursor;
 
+use apollo_document::Document;
 use encoding_rs::WINDOWS_1252;
-use glyph_document::Document;
 
 use crate::{FormatError, TEXT_LIMIT, read_limited};
 

@@ -44,7 +44,7 @@ def inventory(crate, target, output):
         deps.append(dep)
         if i==root: continue
         component={"type":"library","name":name,"version":version,"bom-ref":ref(i),"purl":ref(i)}
-        component["properties"]=[{"name":"glyph:dependency-scope","value":"locked workspace" if workspace else ("runtime graph" if i in runtime else "build graph")}]
+        component["properties"]=[{"name":"apollo:dependency-scope","value":"locked workspace" if workspace else ("runtime graph" if i in runtime else "build graph")}]
         if p.get("license"):
             component["licenses"]=[{"expression":p["license"].replace("/"," OR ")}]
         if p["source"] is not None:
@@ -71,11 +71,11 @@ def inventory(crate, target, output):
     product=packages[root]
     bom={"bomFormat":"CycloneDX","specVersion":"1.6","version":1,
          "metadata":{"component":{"type":"application","name":crate,"version":product["version"],"bom-ref":ref(root),"purl":ref(root)},
-                     "properties":[{"name":"glyph:target","value":target}]},
+                     "properties":[{"name":"apollo:target","value":target}]},
          "components":components,"dependencies":deps}
     (output/"SBOM.cdx.json").write_text(json.dumps(bom,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with (output/"THIRD-PARTY-NOTICES.txt").open("w",encoding="utf-8",newline="\n") as out:
-        out.write(f"Glyph | {target} | Cargo dependencies\n\n")
+        out.write(f"Apollo | {target} | Cargo dependencies\n\n")
         out.write("Unmodified MPL-2.0 covered source is available in MPL-SOURCES.zip when present, and from the exact registry URLs below under its original license.\n\n")
         out.write("\n".join(body)+"\n")
         for text,owners in sorted(texts.items(),key=lambda item:sorted(item[1])):

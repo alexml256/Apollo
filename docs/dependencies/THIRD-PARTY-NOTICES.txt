@@ -1,4 +1,4 @@
-Glyph | workspace | Cargo dependencies
+Apollo | workspace | Cargo dependencies
 
 Unmodified MPL-2.0 covered source is available in MPL-SOURCES.zip when present, and from the exact registry URLs below under its original license.
 

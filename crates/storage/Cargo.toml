@@ -1,6 +1,6 @@
 [package]
-name = "glyph-storage"
-description = "Glyph native file format"
+name = "apollo-storage"
+description = "Apollo native file format"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,7 +10,7 @@ publish.workspace = true
 [dependencies]
 base64 = "0.22"
 sha2 = "0.10"
-glyph-document.workspace = true
+apollo-document.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

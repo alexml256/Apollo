@@ -50,7 +50,7 @@ fn client_point(hwnd: HWND, x: i32, y: i32) -> POINT {
 fn pick_file(hwnd: HWND) -> Option<PathBuf> {
     let mut file = vec![0u16; 32768];
     let filter =
-        wide("Documents\0*.glyph;*.docx;*.doc;*.pdf;*.txt;*.md;*.markdown\0All files\0*.*\0");
+        wide("Documents\0*.apollo;*.docx;*.doc;*.pdf;*.txt;*.md;*.markdown\0All files\0*.*\0");
     let mut picker = OPENFILENAMEW {
         lStructSize: std::mem::size_of::<OPENFILENAMEW>() as u32,
         hwndOwner: hwnd,
@@ -245,7 +245,7 @@ impl Home {
                     MessageBoxW(
                         hwnd,
                         wide(&question).as_ptr(),
-                        windows_sys::w!("Glyph"),
+                        windows_sys::w!("Apollo"),
                         MB_YESNO | MB_DEFBUTTON2 | MB_ICONWARNING,
                     )
                 };

@@ -45,7 +45,7 @@ impl Workspace {
         // A dedicated STA can run file dialogs and its own message pump while GPUI
         // retains the live document, selection and undo history in the hidden window.
         if thread::Builder::new()
-            .name("glyph-library-window".into())
+            .name("apollo-library-window".into())
             .spawn(move || {
                 let _ = sender.send(windows_home::run(library, visit));
             })

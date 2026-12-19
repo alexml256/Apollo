@@ -6,7 +6,7 @@ const {browserType,offlinePage}=require("./test_offline.cjs");
 (async()=>{
   const [html,docx]=process.argv.slice(2);
   const bytes=(await readFile(docx)).toString("base64");
-  const browser=await browserType.launch({headless:true,executablePath:process.env.GLYPH_TEST_BROWSER||undefined});
+  const browser=await browserType.launch({headless:true,executablePath:process.env.APOLLO_TEST_BROWSER||undefined});
   const samples=[];
   try{
     for(let i=0;i<5;i++){
@@ -17,8 +17,8 @@ const {browserType,offlinePage}=require("./test_offline.cjs");
         const bytes=Uint8Array.from(atob(data), c=>c.charCodeAt(0));
         const second=bytes.slice();
         const shell=performance.getEntriesByType("navigation")[0].domContentLoadedEventEnd;
-        const start=performance.now(),word=await glyphCodec(2,bytes),cold=performance.now()-start;
-        const warm=performance.now();await glyphCodec(2,second);
+        const start=performance.now(),word=await apolloCodec(2,bytes),cold=performance.now()-start;
+        const warm=performance.now();await apolloCodec(2,second);
         return {shell_ms:shell,worker_and_docx_ms:cold,second_docx_ms:performance.now()-warm,
                 blocks:JSON.parse(new TextDecoder().decode(word)).blocks.length};
       },bytes));

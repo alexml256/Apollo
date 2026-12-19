@@ -1,7 +1,7 @@
 use std::{path::PathBuf, sync::Arc};
 
-use glyph_document::Editor;
-use glyph_formats::{Pdf, PdfPage};
+use apollo_document::Editor;
+use apollo_formats::{Pdf, PdfPage};
 use gpui::{Context, FontWeight, RenderImage, Window, div, img, point, prelude::*, px, rgb};
 
 use crate::{
@@ -152,7 +152,7 @@ impl Workspace {
                                 })
                             {
                                 let p = block.position(0);
-                                editor.select(glyph_document::Selection::caret(p));
+                                editor.select(apollo_document::Selection::caret(p));
                             }
                             let original = view.pdf.take().map(|mut pdf| {
                                 pdf.has_copy = true;

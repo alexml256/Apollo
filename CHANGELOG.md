@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0
+
+- New name and logo across the desktop app, the browser edition, the packages, and the documentation.
+- Save native documents as `.apollo`. Documents saved by earlier releases do not open, so export them as Word or text first.
+- Adopt the library, settings, and recovery drafts of an earlier release on first launch, on the desktop and in the browser.
+- Name Apollo as the author of Word comments.
+
 ## v0.1.1
 
 - Preserve browser drafts when another tab renames, hides, stars, trashes, or restores a document from a stale library.
@@ -12,7 +19,7 @@
 
 ## v0.1.0
 
-- Source-backed Word editing with Glyph v6 snapshots and safe DOCX export.
+- Source-backed Word editing with Apollo v6 snapshots and safe DOCX export.
 - Basic tables, plain headers and footers, common Rust search and replacement, and PDF viewing.
 - Desktop recovery checkpoints and browser backup storage.
 - Undo for selection-only text replacements and retryable recovery retirement.

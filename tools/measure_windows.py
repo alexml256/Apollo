@@ -170,7 +170,7 @@ def memory(handle):
 
 class Desktop:
     def __init__(self):
-        self.name = "GlyphProbe-" + uuid.uuid4().hex
+        self.name = "ApolloProbe-" + uuid.uuid4().hex
         self.handle = create_desktop(self.name, None, None, 0, 0x01FF, None)
         if not self.handle:
             raise C.WinError(C.get_last_error())
@@ -192,7 +192,7 @@ class Session:
             raise C.WinError(C.get_last_error())
         env = {
             **os.environ,
-            "GLYPH_LIBRARY_PATH": str(directory / "library.json"),
+            "APOLLO_LIBRARY_PATH": str(directory / "library.json"),
             **(extra or {}),
         }
         block = C.create_unicode_buffer(
@@ -234,15 +234,15 @@ class Session:
     def find(self):
         while time.perf_counter() - self.start < 12:
             for hwnd, name, w, h in windows_for(self.desktop, self.proc.pid):
-                if "Glyph" in name:
+                if "Apollo" in name:
                     result = C.c_size_t()
                     if send(hwnd, 0, 0, 0, 2, 1500, C.byref(result)):
                         self.hwnd = hwnd
                         return (time.perf_counter() - self.start) * 1000
             if wait(self.proc.process, 0) == 0:
-                raise RuntimeError("isolated Glyph exited before showing its window")
+                raise RuntimeError("isolated Apollo exited before showing its window")
             time.sleep(0.002)
-        raise RuntimeError("private Glyph window not found")
+        raise RuntimeError("private Apollo window not found")
 
     def finish(self):
         if self.hwnd and wait(self.proc.process, 0) != 0:
@@ -362,7 +362,7 @@ def home(exe, directory, count, sec, desktop):
     for i in range(count):
         trace.unlink(missing_ok=True)
         app = Session(
-            exe, directory, extra={"GLYPH_PERF_FILE": str(trace)}, desktop=desktop
+            exe, directory, extra={"APOLLO_PERF_FILE": str(trace)}, desktop=desktop
         )
         try:
             app.find()
@@ -388,7 +388,7 @@ def home(exe, directory, count, sec, desktop):
                     second = Session(
                         exe,
                         directory,
-                        extra={"GLYPH_PERF_FILE": str(repeated)},
+                        extra={"APOLLO_PERF_FILE": str(repeated)},
                         desktop=desktop,
                     )
                     try:
@@ -433,13 +433,13 @@ def editor(exe, directory, chars, sec):
     document = directory / "Typing sample.txt"
     document.write_text(
         "\n".join(
-            "Glyph paragraph %d. A document with enough text for continuous scrolling."
+            "Apollo paragraph %d. A document with enough text for continuous scrolling."
             % i
             for i in range(200)
         ),
         encoding="utf-8",
     )
-    app = Session(exe, directory, [document], {"GLYPH_PERF_FILE": str(trace)})
+    app = Session(exe, directory, [document], {"APOLLO_PERF_FILE": str(trace)})
     try:
         app.find()
 
@@ -514,7 +514,7 @@ def editor(exe, directory, chars, sec):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "exe", type=Path, help="Glyph release built with --features perf-probes"
+        "exe", type=Path, help="Apollo release built with --features perf-probes"
     )
     parser.add_argument(
         "--editor-exe",
@@ -549,7 +549,7 @@ if __name__ == "__main__":
         )
     executable = args.exe.resolve()
     with (
-        tempfile.TemporaryDirectory(prefix="glyph-bench-") as temp,
+        tempfile.TemporaryDirectory(prefix="apollo-bench-") as temp,
         Desktop() as desktop,
     ):
         folder = Path(temp)

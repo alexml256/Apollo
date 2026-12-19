@@ -35,7 +35,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("exe", type=Path)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="glyph-kill-") as td, Desktop() as desktop:
+    with tempfile.TemporaryDirectory(prefix="apollo-kill-") as td, Desktop() as desktop:
         directory = Path(td)
         recovery = directory / "recovery"
         source = directory / "begin.txt"

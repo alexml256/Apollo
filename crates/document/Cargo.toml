@@ -1,6 +1,6 @@
 [package]
-name = "glyph-document"
-description = "Glyph document model and edit transactions"
+name = "apollo-document"
+description = "Apollo document model and edit transactions"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

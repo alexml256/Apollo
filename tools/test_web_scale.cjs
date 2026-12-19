@@ -5,7 +5,7 @@ const {pathToFileURL}=require("node:url");
 const {browserType,offlinePage}=require("./test_offline.cjs");
 
 async function main(){
-  const browser=await browserType.launch({headless:true,executablePath:process.env.GLYPH_TEST_BROWSER||undefined});
+  const browser=await browserType.launch({headless:true,executablePath:process.env.APOLLO_TEST_BROWSER||undefined});
   try {
     const page=await offlinePage(browser);
     page.setDefaultTimeout(20000);
@@ -15,7 +15,7 @@ async function main(){
       const tx=database.transaction(["library","contents"],"readwrite");
       for(let i=0;i<2000;i++){
         const id=DocModel.uuid(),model=emptyDocument();
-        tx.objectStore("library").put({id,title:"Sample "+i,source:"glyph",time:1700000000000+i,preview:"Research",revision:1});
+        tx.objectStore("library").put({id,title:"Sample "+i,source:"apollo",time:1700000000000+i,preview:"Research",revision:1});
         tx.objectStore("contents").put({model},id);
       }
       await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);});
@@ -28,13 +28,13 @@ async function main(){
     await page.locator("#search").fill("Sample 1777");
     assert.equal(await page.locator(".doc-card").count(),1);
     const pack=await page.evaluate(async()=>{
-      const model=JSON.parse(new TextDecoder().decode(await glyphCodec(5,new TextEncoder().encode(
+      const model=JSON.parse(new TextDecoder().decode(await apolloCodec(5,new TextEncoder().encode(
         Array.from({length:300},(_,i)=>"Journal entry "+i).join("\n")))));
       model.tabs=model.blocks.map((block,i)=>({id:DocModel.uuid(),name:"Notebook "+i,start:block.id,depth:i%5}));
       model.active_tab=model.tabs[0].id;
-      return Array.from(await glyphCodec(6,new TextEncoder().encode(JSON.stringify(model))));
+      return Array.from(await apolloCodec(6,new TextEncoder().encode(JSON.stringify(model))));
     });
-    await page.locator("#file").setInputFiles({name:"Scale.glyph",mimeType:"application/octet-stream",buffer:Buffer.from(pack)});
+    await page.locator("#file").setInputFiles({name:"Scale.apollo",mimeType:"application/octet-stream",buffer:Buffer.from(pack)});
     await page.locator("#title").filter({visible:true}).waitFor();
     await page.locator("#tab-filter").fill("Notebook 299");
     await page.getByRole("button",{name:"Notebook 299",exact:true}).click();

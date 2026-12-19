@@ -4,7 +4,7 @@ use std::{
     path::Path,
 };
 
-use glyph_document::{Alignment, Document, ImageType, Kind, List, Paragraph, Picture, Style};
+use apollo_document::{Alignment, Document, ImageType, Kind, List, Paragraph, Picture, Style};
 use zip::{CompressionMethod, ZipWriter, write::SimpleFileOptions};
 
 use crate::{FormatError, image_bytes, web_link, write_export};
@@ -197,7 +197,7 @@ impl Parts {
             self.notes += 1;
             write!(
                 self.comments,
-                r#"<w:comment w:id="{id}" w:author="Glyph"><w:p><w:r>"#
+                r#"<w:comment w:id="{id}" w:author="Apollo"><w:p><w:r>"#
             )
             .unwrap();
             write_text(&mut self.comments, comment);

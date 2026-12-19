@@ -16,7 +16,7 @@ impl Workspace {
         let task = cx.background_executor().spawn(async move {
             match (pdf, document) {
                 (Some(pdf), _) => Ok(pdf),
-                (_, Some(document)) => glyph_formats::layout_pdf(&document),
+                (_, Some(document)) => apollo_formats::layout_pdf(&document),
                 _ => unreachable!(),
             }
         });
@@ -80,7 +80,7 @@ impl Workspace {
 mod windows_print {
     use std::{mem::size_of, ops::Range, ptr};
 
-    use glyph_formats::{Pdf, PdfPage};
+    use apollo_formats::{Pdf, PdfPage};
     use gpui::Window;
     use raw_window_handle::{HasWindowHandle, RawWindowHandle};
     use windows::{
@@ -108,7 +108,7 @@ mod windows_print {
     pub(super) fn choose(window: &Window, pages: usize) -> Result<Option<Printer>, String> {
         let handle = HasWindowHandle::window_handle(window).map_err(|error| error.to_string())?;
         let RawWindowHandle::Win32(raw) = handle.as_raw() else {
-            return Err("could not find the Glyph window".into());
+            return Err("could not find the Apollo window".into());
         };
         let count = pages.min(u16::MAX as usize) as u16;
         let mut dialog = PRINTDLGW {

@@ -23,7 +23,7 @@ def measure(executable, document, directory, desktop, runs):
     trace = directory / "open.log"
     for _ in range(runs):
         trace.unlink(missing_ok=True)
-        app = Session(executable, directory, [document], {"GLYPH_PERF_FILE": str(trace)}, desktop=desktop)
+        app = Session(executable, directory, [document], {"APOLLO_PERF_FILE": str(trace)}, desktop=desktop)
         try:
             app.find()
             frame = until(lambda: first_document_frame(trace, scene), seconds=60)
@@ -36,13 +36,13 @@ def measure(executable, document, directory, desktop, runs):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("exe", type=Path, help="a release Glyph.exe built with perf-probes")
+    parser.add_argument("exe", type=Path, help="a release Apollo.exe built with perf-probes")
     parser.add_argument("documents", nargs="+", type=Path)
     parser.add_argument("--runs", type=int, default=5)
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be positive")
-    with tempfile.TemporaryDirectory(prefix="glyph-open-") as temporary, Desktop() as desktop:
+    with tempfile.TemporaryDirectory(prefix="apollo-open-") as temporary, Desktop() as desktop:
         results = [measure(args.exe.resolve(), path.resolve(), Path(temporary), desktop, args.runs)
                    for path in args.documents]
     print(json.dumps(results, indent=2))

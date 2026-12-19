@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const browserType = require("playwright")[process.env.GLYPH_TEST_ENGINE || "chromium"];
+const browserType = require("playwright")[process.env.APOLLO_TEST_ENGINE || "chromium"];
 
 async function offlinePage(browser, options = {}) {
   // WebKit's offline emulation also disables file: navigation on Windows.

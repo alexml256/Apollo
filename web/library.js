@@ -2,7 +2,7 @@
 let menuTrigger;
 let menuAnchor;
 let listView = false;
-try { listView = localStorage.getItem("glyph.libraryList") === "1"; } catch {}
+try { listView = localStorage.getItem("apollo.libraryList") === "1"; } catch {}
 
 function setListView() {
   document.getElementById("cards").classList.toggle("list",listView);
@@ -14,7 +14,7 @@ function setListView() {
 setListView();
 document.getElementById("list-view").onclick = () => {
   listView = !listView; setListView(); renderCards();
-  try { localStorage.setItem("glyph.libraryList",listView ? "1" : "0"); } catch {}
+  try { localStorage.setItem("apollo.libraryList",listView ? "1" : "0"); } catch {}
 };
 
 function libraryTile(item,card) {
@@ -121,14 +121,14 @@ async function duplicateLibraryItem(item) {
 
 function removeLibraryItem(item) {
   const permanent = Boolean(item.trashed);
-  panel(permanent ? "Delete permanently from this browser?" : "Move to Glyph Trash?",body => {
+  panel(permanent ? "Delete permanently from this browser?" : "Move to Apollo Trash?",body => {
     const label = document.createElement("p"); label.textContent = item.title;
     const cancel=button("Cancel",() => $("dialog").close());
     body.append(label,cancel,button(permanent ? "Delete permanently" : "Move to Trash",async () => {
       await changeLibraryItem(item.id,meta => {
         if (permanent && !meta.trashed) throw new Error("The document was already restored");
         return permanent ? null : {...meta,trashed:Date.now()};
-      },permanent ? "Copy deleted from this browser" : "Document moved to Glyph Trash");
+      },permanent ? "Copy deleted from this browser" : "Document moved to Apollo Trash");
       $("dialog").close();
     }));
     cancel.focus();
@@ -138,7 +138,7 @@ function removeLibraryItem(item) {
 async function shareLibraryItem(item) {
   const {meta,content}=await readLibraryCopy(item.id);
   const pdf=meta.type==="pdf";
-  const bytes=pdf ? content : await glyphCodec(7,DocModel.utf8.encode(JSON.stringify(content)));
+  const bytes=pdf ? content : await apolloCodec(7,DocModel.utf8.encode(JSON.stringify(content)));
   const name=meta.title.replace(/[<>:"/\\|?*\u0000-\u001f]/g,"_") + (pdf?".pdf":".docx");
   const type=pdf?"application/pdf":"application/vnd.openxmlformats-officedocument.wordprocessingml.document";
   const file=new File([bytes],name,{type});

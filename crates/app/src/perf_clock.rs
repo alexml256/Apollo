@@ -7,7 +7,7 @@ use windows_sys::Win32::System::Performance::QueryPerformanceCounter;
 pub(crate) fn log(event: &str, number: u64) {
     static OUTPUT: OnceLock<Option<Mutex<File>>> = OnceLock::new();
     let output = OUTPUT.get_or_init(|| {
-        std::env::var_os("GLYPH_PERF_FILE")
+        std::env::var_os("APOLLO_PERF_FILE")
             .and_then(|p| File::options().create(true).append(true).open(p).ok())
             .map(Mutex::new)
     });

@@ -10,7 +10,7 @@ pub(crate) struct Placement {
 }
 
 impl Placement {
-    pub(crate) const ENV: &'static str = "GLYPH_WINDOW_PLACEMENT";
+    pub(crate) const ENV: &'static str = "APOLLO_WINDOW_PLACEMENT";
 
     pub(crate) fn capture(hwnd: HWND) -> Option<Self> {
         let mut p = WINDOWPLACEMENT {

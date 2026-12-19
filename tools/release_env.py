@@ -15,7 +15,7 @@ def environment(target):
     sysroot = Path(subprocess.check_output(["rustc", "--print", "sysroot"], text=True).strip())
     flags = []
     for directory, alias in [(home, "builder"), (sysroot, "rust"), (cargo, "cargo"),
-                             (ROOT, "glyph"), (output, "build")]:
+                             (ROOT, "apollo"), (output, "build")]:
         for path in dict.fromkeys([str(directory), directory.as_posix()]):
             flags.append(f"--remap-path-prefix={path}={alias}")
     if target.endswith("windows-msvc"):

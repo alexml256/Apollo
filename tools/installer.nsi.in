@@ -1,31 +1,31 @@
 Unicode true
-Name "Glyph"
+Name "Apollo"
 VIProductVersion "@VERSION@.0"
-VIAddVersionKey "ProductName" "Glyph"
-VIAddVersionKey "FileDescription" "Glyph setup"
+VIAddVersionKey "ProductName" "Apollo"
+VIAddVersionKey "FileDescription" "Apollo setup"
 VIAddVersionKey "FileVersion" "@VERSION@"
 OutFile "@OUT@"
-InstallDir "$LOCALAPPDATA\Programs\Glyph"
+InstallDir "$LOCALAPPDATA\Programs\Apollo"
 RequestExecutionLevel user
 Icon "@ICON@"
 SilentInstall normal
-Section "Glyph"
+Section "Apollo"
 SetShellVarContext current
 SetOutPath "$INSTDIR"
 @FILES@
 WriteUninstaller "$INSTDIR\Uninstall.exe"
-CreateShortcut "$DESKTOP\Glyph.lnk" "$INSTDIR\GlyphHome.exe" "" "$INSTDIR\Glyph.exe" 0
-CreateShortcut "$SMPROGRAMS\Glyph.lnk" "$INSTDIR\GlyphHome.exe" "" "$INSTDIR\Glyph.exe" 0
-WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Glyph" "DisplayName" "Glyph"
-WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Glyph" "DisplayVersion" "@VERSION@"
-WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Glyph" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+CreateShortcut "$DESKTOP\Apollo.lnk" "$INSTDIR\ApolloHome.exe" "" "$INSTDIR\Apollo.exe" 0
+CreateShortcut "$SMPROGRAMS\Apollo.lnk" "$INSTDIR\ApolloHome.exe" "" "$INSTDIR\Apollo.exe" 0
+WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Apollo" "DisplayName" "Apollo"
+WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Apollo" "DisplayVersion" "@VERSION@"
+WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Apollo" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd
 Section "Uninstall"
 SetShellVarContext current
-Delete "$DESKTOP\Glyph.lnk"
-Delete "$SMPROGRAMS\Glyph.lnk"
+Delete "$DESKTOP\Apollo.lnk"
+Delete "$SMPROGRAMS\Apollo.lnk"
 @DELETE@
 Delete "$INSTDIR\Uninstall.exe"
 RMDir "$INSTDIR"
-DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Glyph"
+DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Apollo"
 SectionEnd

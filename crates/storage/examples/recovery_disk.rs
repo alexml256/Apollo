@@ -1,6 +1,6 @@
 //! Exercise ENOSPC on a small disposable volume created by tools/test_low_space_linux.sh.
-use glyph_document::Document;
-use glyph_storage::{
+use apollo_document::Document;
+use apollo_storage::{
     open,
     recovery::{Session, recover_next},
     save,
@@ -15,7 +15,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let volume = PathBuf::from(std::env::args_os().nth(1).ok_or("missing test volume")?);
     let dir = tempfile::tempdir_in(volume)?;
     let root = dir.path().join("recovery");
-    let file = dir.path().join("old.glyph");
+    let file = dir.path().join("old.apollo");
     let initial = Document::from_text("First committed version");
     let edited = Document::from_text(&"updated text ".repeat(4096));
     save(&file, &initial, false)?;

@@ -33,7 +33,7 @@
     "crate": "rustls-pemfile",
     "version": "2.2.0",
     "advisory": "RUSTSEC-2025-0134",
-    "assessment": "GPUI requires the client stack; Glyph opens local documents without fetching remote resources."
+    "assessment": "GPUI requires the client stack; Apollo opens local documents without fetching remote resources."
   },
   {
     "crate": "rustybuzz",

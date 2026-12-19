@@ -11,12 +11,12 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("editor",type=Path)
     args=parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="glyph-native-") as temp:
+    with tempfile.TemporaryDirectory(prefix="apollo-native-") as temp:
         stage=Path(temp)
         library=stage/"library.json"
         document=stage/"Smoke.txt"
-        document.write_text("Glyph — Unicode 一",encoding="utf-8")
-        process=subprocess.Popen([str(args.editor.resolve()),str(document)],env={**os.environ,"GLYPH_LIBRARY_PATH":str(library)})
+        document.write_text("Apollo — Unicode 一",encoding="utf-8")
+        process=subprocess.Popen([str(args.editor.resolve()),str(document)],env={**os.environ,"APOLLO_LIBRARY_PATH":str(library)})
         try:
             for _ in range(160):
                 if process.poll() is not None:

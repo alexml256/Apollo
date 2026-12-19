@@ -1,5 +1,5 @@
-use glyph_document::{Document, Kind, Paragraph, Style};
-use glyph_validation::shape;
+use apollo_document::{Document, Kind, Paragraph, Style};
+use apollo_validation::shape;
 use parley::{Affinity, Cursor, FontContext, LayoutContext, PositionedLayoutItem};
 use yrs::{
     Any, Assoc, Doc, GetString, IndexedSequence, Map, OffsetKind, Options, ReadTxn, Text,

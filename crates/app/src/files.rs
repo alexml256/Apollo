@@ -1,19 +1,19 @@
 use std::path::{Path, PathBuf};
 
-use glyph_document::{Document, Editor};
-use glyph_formats::Opened;
+use apollo_document::{Document, Editor};
+use apollo_formats::Opened;
 use gpui::{Context, PathPromptOptions, PromptButton, PromptLevel, Window};
 
 use crate::{Screen, Workspace, pdf_view::PdfView, welcome_document};
 
-type ReadResult = Result<(PathBuf, Opened), glyph_formats::FormatError>;
+type ReadResult = Result<(PathBuf, Opened), apollo_formats::FormatError>;
 pub(crate) type Reader = futures_channel::oneshot::Receiver<ReadResult>;
 
 fn read_document(path: PathBuf) -> ReadResult {
     let path = std::path::absolute(&path).unwrap_or(path);
-    glyph_formats::open(&path).map(|opened| {
+    apollo_formats::open(&path).map(|opened| {
         let opened = match opened {
-            Opened::Glyph(doc) => Opened::Glyph(restore_tabs(doc, false)),
+            Opened::Apollo(doc) => Opened::Apollo(restore_tabs(doc, false)),
             Opened::Imported(doc, notice) => Opened::Imported(restore_tabs(doc, true), notice),
             other => other,
         };
@@ -24,7 +24,7 @@ fn read_document(path: PathBuf) -> ReadResult {
 pub(crate) fn prefetch(path: PathBuf) -> Option<Reader> {
     let (send, receive) = futures_channel::oneshot::channel();
     std::thread::Builder::new()
-        .name("glyph-open-document".into())
+        .name("apollo-open-document".into())
         .spawn(move || {
             let _ = send.send(read_document(path));
         })
@@ -57,10 +57,8 @@ enum Destination {
     Close,
 }
 
-fn local_tab_guides() -> Option<Vec<glyph_document::ImportTabGuide>> {
-    let path = dirs::data_local_dir()?
-        .join("Glyph")
-        .join("import-tabs.json");
+fn local_tab_guides() -> Option<Vec<apollo_document::ImportTabGuide>> {
+    let path = crate::library::library_dir()?.join("import-tabs.json");
     let file = std::fs::File::open(path).ok()?;
     if file.metadata().ok()?.len() > 1024 * 1024 {
         return None;
@@ -70,7 +68,7 @@ fn local_tab_guides() -> Option<Vec<glyph_document::ImportTabGuide>> {
 
 pub(crate) fn restore_tabs(mut document: Document, imported: bool) -> Document {
     if imported || document.tabs().is_empty() {
-        static GUIDES: std::sync::OnceLock<Vec<glyph_document::ImportTabGuide>> =
+        static GUIDES: std::sync::OnceLock<Vec<apollo_document::ImportTabGuide>> =
             std::sync::OnceLock::new();
         document.restore_source_tabs(GUIDES.get_or_init(|| local_tab_guides().unwrap_or_default()));
     }
@@ -214,9 +212,9 @@ impl Workspace {
         let document = self.editor.snapshot();
         let task = cx.background_executor().spawn(async move {
             match kind {
-                Export::Word => glyph_formats::export_docx(&path, &document, replace),
-                Export::Pdf => glyph_formats::export_pdf(&path, &document, replace),
-                Export::Text => glyph_formats::export_text(&path, &document, replace),
+                Export::Word => apollo_formats::export_docx(&path, &document, replace),
+                Export::Pdf => apollo_formats::export_pdf(&path, &document, replace),
+                Export::Text => apollo_formats::export_text(&path, &document, replace),
             }
             .map(|()| path)
         });
@@ -262,7 +260,7 @@ impl Workspace {
             {
                 let task = cx
                     .background_executor()
-                    .spawn(async move { glyph_formats::import_image(&path) });
+                    .spawn(async move { apollo_formats::import_image(&path) });
                 let result = task.await;
                 let _ = view.update_in(cx, |view, window, cx| {
                     view.busy = false;
@@ -405,7 +403,7 @@ impl Workspace {
             files: true,
             directories: false,
             multiple: false,
-            prompt: Some("Open Glyph, Word, PDF or text".into()),
+            prompt: Some("Open Apollo, Word, PDF or text".into()),
         });
         cx.notify();
         cx.spawn_in(window, async move |view, cx| {
@@ -446,7 +444,9 @@ impl Workspace {
         let task = cx.background_executor().spawn(async move {
             match early {
                 Some(receiver) => receiver.await.unwrap_or_else(|_| {
-                    Err(glyph_formats::FormatError::Invalid("interrupted file read"))
+                    Err(apollo_formats::FormatError::Invalid(
+                        "interrupted file read",
+                    ))
                 }),
                 None => read_document(path),
             }
@@ -456,7 +456,7 @@ impl Workspace {
             let _ = view.update_in(cx, |view, window, cx| {
                 view.busy = false;
                 match result {
-                    Ok((path, Opened::Glyph(document))) => {
+                    Ok((path, Opened::Apollo(document))) => {
                         view.install_document(Editor::new(document), Some(path), None, window, cx)
                     }
                     Ok((path, Opened::Imported(document, notice))) => view.install_document(
@@ -516,7 +516,7 @@ impl Workspace {
             .or_else(dirs::home_dir)
             .or_else(|| std::env::current_dir().ok())
             .unwrap_or_else(|| PathBuf::from("."));
-        let suggested = format!("{}.glyph", self.title());
+        let suggested = format!("{}.apollo", self.title());
         let picker = cx.prompt_for_new_path(&directory, Some(&suggested));
         cx.notify();
         cx.spawn_in(window, async move |view, cx| {
@@ -526,7 +526,7 @@ impl Workspace {
                 view.focus.focus(window);
                 match result {
                     Ok(Ok(Some(path))) if path.extension().is_none() => {
-                        view.write_path(path.with_extension("glyph"), false, then, window, cx);
+                        view.write_path(path.with_extension("apollo"), false, then, window, cx);
                     }
                     Ok(Ok(Some(path))) => view.write_path(path, true, then, window, cx),
                     Ok(Ok(None)) => {}
@@ -553,7 +553,7 @@ impl Workspace {
         let revision = self.editor.book_revision();
         let task = cx.background_executor().spawn(async move {
             let path = std::path::absolute(&path).unwrap_or(path);
-            glyph_storage::save(&path, &document, replace).map(|()| path)
+            apollo_storage::save(&path, &document, replace).map(|()| path)
         });
         cx.notify();
         cx.spawn_in(window, async move |view, cx| {
@@ -581,7 +581,7 @@ impl Workspace {
                             view.file_error("Clear recovery draft", e);
                         }
                         if matches!(view.screen, Screen::Editor) {
-                            window.set_window_title(&format!("{} — Glyph", view.title()));
+                            window.set_window_title(&format!("{} — Apollo", view.title()));
                         }
                         if let Some(destination) = then {
                             view.transition(destination, window, cx);
@@ -597,7 +597,7 @@ impl Workspace {
 
     pub(crate) fn install_document(
         &mut self,
-        editor: Result<Editor, glyph_document::DocumentError>,
+        editor: Result<Editor, apollo_document::DocumentError>,
         path: Option<PathBuf>,
         imported: Option<(PathBuf, String)>,
         window: &mut Window,
@@ -616,7 +616,7 @@ impl Workspace {
                 {
                     self.library.remember(path);
                 }
-                self.editor = glyph_document::TabbedEditor::new(editor);
+                self.editor = apollo_document::TabbedEditor::new(editor);
                 self.saved_revision = Some(self.editor.book_revision());
                 self.tab_filter
                     .update(cx, |field, cx| field.set_text("", cx));
@@ -638,7 +638,7 @@ impl Workspace {
                 {
                     if self.editor.selection().head == self.editor.document().start() {
                         self.editor
-                            .select(glyph_document::Selection::caret(block.position(0)));
+                            .select(apollo_document::Selection::caret(block.position(0)));
                     }
                     self.align_opening_caret = true;
                     self.reveal_caret = true;

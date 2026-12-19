@@ -1,6 +1,6 @@
 use std::{cell::RefCell, rc::Rc, sync::Arc};
 
-use glyph_document::{Alignment, Kind, List, Mark, ParagraphFormat, Selection, Style};
+use apollo_document::{Alignment, Kind, List, Mark, ParagraphFormat, Selection, Style};
 use gpui::{
     AnyElement, Context, Div, Entity, FontWeight, MouseButton, Pixels, Point, Stateful, Window,
     canvas, div, fill, point, prelude::*, px, rgb, size,
@@ -159,7 +159,7 @@ const FILE: &[Entry] = &[
     Entry("New document", Action::New),
     Entry("Open…", Action::Open),
     Entry("Save", Action::Save),
-    Entry("Save Glyph copy…", Action::SaveAs),
+    Entry("Save Apollo copy…", Action::SaveAs),
     Entry("Export as Word (.docx)…", Action::Export(Export::Word)),
     Entry("Export as PDF…", Action::Export(Export::Pdf)),
     Entry("Export as text…", Action::Export(Export::Text)),
@@ -171,7 +171,7 @@ const FILE: &[Entry] = &[
 const SHARE: &[Entry] = &[
     Entry("Save a Word copy…", Action::Export(Export::Word)),
     Entry("Save a PDF copy…", Action::Export(Export::Pdf)),
-    Entry("Save a Glyph copy…", Action::SaveAs),
+    Entry("Save an Apollo copy…", Action::SaveAs),
     Entry("Copy saved file path", Action::CopyPath),
     Entry("Show saved file in folder", Action::RevealFile),
 ];
@@ -309,8 +309,8 @@ const COLORS: &[(&str, u32)] = &[
 struct FindCache {
     query: String,
     scope: Option<usize>,
-    revision: glyph_document::BookRevision,
-    hits: Rc<Vec<glyph_document::TabMatch>>,
+    revision: apollo_document::BookRevision,
+    hits: Rc<Vec<apollo_document::TabMatch>>,
 }
 
 pub(crate) struct Controls {
@@ -673,7 +673,7 @@ impl Workspace {
     fn tool_icon(
         &self,
         label: &'static str,
-        glyph: Icon,
+        mark: Icon,
         action: Action,
         theme: Theme,
         enabled: bool,
@@ -685,7 +685,7 @@ impl Workspace {
             .px_0()
             .justify_center()
             .when(!enabled, |button| button.opacity(0.44))
-            .child(icon(glyph, if selected { theme.accent } else { theme.ink }))
+            .child(icon(mark, if selected { theme.accent } else { theme.ink }))
     }
 
     fn dropdown(
@@ -1350,7 +1350,7 @@ impl Workspace {
                     .children(
                         [
                             ("Open a file", "Ctrl+O"),
-                            ("Save a Glyph document", "Ctrl+S"),
+                            ("Save an Apollo document", "Ctrl+S"),
                             ("Search commands", "Ctrl+Shift+P"),
                             ("Print", "Ctrl+P"),
                             ("Find and replace", "Ctrl+F"),
@@ -1625,7 +1625,7 @@ impl Workspace {
                     .editor
                     .active_style()
                     .link
-                    .filter(|url| glyph_formats::web_link(url))
+                    .filter(|url| apollo_formats::web_link(url))
                 {
                     cx.open_url(&url);
                 }
@@ -1704,7 +1704,7 @@ impl Workspace {
         }
     }
 
-    fn edit_picture(&mut self, edit: impl FnOnce(&mut glyph_document::Picture)) {
+    fn edit_picture(&mut self, edit: impl FnOnce(&mut apollo_document::Picture)) {
         if let Some(mut picture) = self.editor.active_paragraph().picture().cloned() {
             edit(&mut picture);
             self.editor.set_picture(Some(picture));
@@ -1759,7 +1759,7 @@ impl Workspace {
             }
             Menu::Comment if !value.is_empty() => self.editor.add_comment(value),
             Menu::AltText => self.edit_picture(|picture| picture.alt = value),
-            Menu::Link if glyph_formats::web_link(&value) => {
+            Menu::Link if apollo_formats::web_link(&value) => {
                 self.editor.begin_group();
                 if self.editor.selection().is_empty() {
                     self.select_current_link();
@@ -1811,7 +1811,7 @@ impl Workspace {
         }
     }
 
-    fn document_matches(&self, query: &str) -> Rc<Vec<glyph_document::TabMatch>> {
+    fn document_matches(&self, query: &str) -> Rc<Vec<apollo_document::TabMatch>> {
         let scope = self
             .controls
             .current_tab_only
@@ -1836,7 +1836,7 @@ impl Workspace {
 
     fn show_match(
         &mut self,
-        hit: glyph_document::TabMatch,
+        hit: apollo_document::TabMatch,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {

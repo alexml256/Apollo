@@ -1,4 +1,4 @@
-# Glyph feature matrix
+# Apollo feature matrix
 
 This matrix records the December 6, 2026 checks. **Verified** means the scenario was exercised. **Partial** means the described subset is available. **Unverified** means an implementation exists and the full scenario remains untested. **Missing** means the feature is unavailable. Rows may combine related operations with the same status.
 
@@ -6,7 +6,7 @@ The tab, suggestion, and version checks use the user workflows described in Goog
 
 | Feature | Desktop | Web | Check and scope | Priority |
 | --- | --- | --- | --- | --- |
-| Open, edit, save, and reopen Glyph | Verified | Verified | Storage and tab tests include transferring files between clients. | P0 |
+| Open, edit, save, and reopen Apollo | Verified | Verified | Storage and tab tests include transferring files between clients. | P0 |
 | DOCX text, styles, sizes, and Word export | Verified | Verified | Interoperability and round-trip tests cover supported body elements. | P0 |
 | DOCX tables, grids, and merged cells | Partial | Partial | Word package checks, browser tests, and LibreOffice render comparison. Cell text appears in paragraph order and compatible edits keep the original grid and merges. | P0 |
 | DOCX page text, notes, and revision markup | Partial | Partial | Package comparisons cover original parts and relationships. Single-line page text in one section is editable. Other fields, sections, and revisions stay in the source package. | P1 |
@@ -32,17 +32,17 @@ The tab, suggestion, and version checks use the user workflows described in Goog
 | Pages, imported margins, page breaks, and scrolling | Partial | Partial | Interoperability, pagination, and scrollbar checks. A complete section editor with independent margins, numbering, and page text remains open. | P2 |
 | Full pageless layout, vertical ruler, and orientation controls | Missing | Missing | The editor already has a horizontal ruler and dimensions from imported paper sizes. | P2 |
 | Images, size and alt text, links, and local comments | Partial | Partial | Interoperability tests cover basic options. Text wrap, crop, rotation, captions, and positioning are future work. | P2 |
-| Table editing, row and column insertion, merges, repeated headers, and page splitting | Partial | Partial | Test creates a 2 × 3 table, edits a cell, saves Glyph, and reopens DOCX. The layout panel covers rectangular creation and simple cell text. | v0.1.0 |
+| Table editing, row and column insertion, merges, repeated headers, and page splitting | Partial | Partial | Test creates a 2 × 3 table, edits a cell, saves Apollo, and reopens DOCX. The layout panel covers rectangular creation and simple cell text. | v0.1.0 |
 | Shapes, drawings, equations, contents fields, bookmarks, date fields, and smart chips | Missing | Missing | Checklists are paragraph attributes. | P3 |
 | Comment threads, suggestions, change review, comparison, and version history | Missing | Missing | Local notes and undo cover individual editing sessions. | P3 |
 | Spelling, dictionaries, and grammar | Partial | Partial | Windows uses its system dictionary and web uses browser spellcheck. Language coverage and grammar are unverified. | P3 |
 | Translation, dictation, mail merge, publishing, and extensions | Missing | Missing | Local text snippet import is available. | P3 |
 | Library, recents, favorites, search, and context actions | Partial | Verified | Index checks and UI tests cover the library, grid/list state, and images. Some Windows commands depend on other system apps. | P2 |
 | Trash restore and sharing a file copy | Partial | Partial | Browser checks restore and attach a file with a test recipient. Windows uses system trash and share actions. | P2 |
-| Shared folders, ownership, templates, and team activity | Missing | Missing | Glyph has a local library. | P3 |
+| Shared folders, ownership, templates, and team activity | Missing | Missing | Apollo has a local library. | P3 |
 | Live editing, presence, cursors, offline merge, roles, and link access | Missing | Missing | A standalone Yrs experiment is separate from the editor. | P3 |
 | Original PDF printing, search, thumbnails, and selection | Partial | Partial | The desktop viewer has page navigation. Web relies on browser PDF controls. Original-page tools differ between clients. | P2 |
-| PDF annotations, forms, OCR, and password entry | Missing | Partial | Browser viewers can supply some PDF controls. Glyph has no shared form, annotation, or OCR editor. | P3 |
+| PDF annotations, forms, OCR, and password entry | Missing | Partial | Browser viewers can supply some PDF controls. Apollo has no shared form, annotation, or OCR editor. | P3 |
 | Five themes and narrow windows | Partial | Partial | Themes persist. One small web viewport was checked. Full DPI and contrast coverage remains open. | P2 |
 | Keyboard access and screen readers | Partial | Partial | Keyboard shortcuts and web ARIA roles are available. Complete screen-reader and keyboard coverage remains open. | P2 |
 | Rust, WebAssembly, and offline operation | Verified | Partial | Desktop uses Rust. Web shares codecs and document operations while JavaScript handles DOM editing state and undo. | P1 |

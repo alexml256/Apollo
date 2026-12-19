@@ -1,4 +1,4 @@
-use glyph_document::{Direction, Document, Editor, Kind, Mark, Selection, Style};
+use apollo_document::{Direction, Document, Editor, Kind, Mark, Selection, Style};
 use proptest::prelude::*;
 
 #[test]

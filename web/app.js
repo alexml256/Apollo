@@ -6,7 +6,7 @@ let active = null, library = [], section = "all", filter = "", bookmark = null, 
 let database, timer, saveQueue = Promise.resolve(), pdfUrl = null;
 const memory = readRecoveryEntries();
 const volatileDrafts = new Set();
-const operations = {glyph:1, docx:2, doc:3, pdf:4, txt:5};
+const operations = {apollo:1, docx:2, doc:3, pdf:4, txt:5};
 const emptyDocument = () => ({blocks:[{id:DocModel.uuid(), kind:"body", text:"", runs:[]}]});
 function button(label, action, title) {
   const node = document.createElement("button");
@@ -31,13 +31,14 @@ function request(req) {
   });
 }
 async function openDatabase() {
-  const req = indexedDB.open("GlyphWorkspace",1);
+  const req = indexedDB.open("ApolloWorkspace",1);
   req.onupgradeneeded = () => {
     req.result.createObjectStore("library",{keyPath:"id"});
     req.result.createObjectStore("contents");
   };
   database = await request(req);
   database.onversionchange = () => { database.close(); database=null; };
+  try { await adoptLegacyLibrary(database); } catch { /* The new library still opens; the next launch retries. */ }
 }
 async function listDocuments() {
   const entries = new Map();
@@ -145,7 +146,7 @@ function saveCurrent() {
         if (patch?.title) patch.title=meta.title;
         if (active===doc) {
           $("title").value=meta.title;
-          document.title=meta.title+" — Glyph";
+          document.title=meta.title+" — Apollo";
         }
       }
       doc.id=meta.id;
@@ -198,7 +199,7 @@ function setScreen(name) {
   $("download").hidden = name !== "workspace";
   $("original-pdf").hidden = name !== "workspace" || !active?.pdfSourceId;
   $("word-count").textContent = "";
-  document.title = name === "library" ? "Glyph" : active.title + " — Glyph";
+  document.title = name === "library" ? "Apollo" : active.title + " — Apollo";
 }
 function releasePdf() {
   if (pdfUrl) {
@@ -212,7 +213,7 @@ function documentTile(item) {
   const card = button("", () => item.trashed ? showDocumentMenu(item,card) : openRecent(item));
   card.className = "doc-card";
   card.setAttribute("aria-label",item.title);
-  const source = item.source || (item.type === "pdf" ? "pdf" : "glyph");
+  const source = item.source || (item.type === "pdf" ? "pdf" : "apollo");
   const cover = createPreview(item,source);
   const caption = document.createElement("div"); caption.className = "caption";
   const title = document.createElement("strong"); title.textContent = item.title; title.title = item.title;
@@ -316,15 +317,15 @@ function showDocument(meta,content,isNew,store=null) {
 function fresh(title,type,source) { return {id:DocModel.uuid(), title, type, source, starred:false, revision:0}; }
 async function newDocument() {
   await saveCurrent();
-  showDocument(fresh("New document","document","glyph"),emptyDocument(),true);
+  showDocument(fresh("New document","document","apollo"),emptyDocument(),true);
   await saveCurrent();
 }
 async function openRecent(item) {
   await saveCurrent();
   let {meta,content,store,key} = await readLibraryCopy(item.id);
   let needsSave = meta.emergency;
-  if (meta.type !== "pdf" && !content.tabs?.length && glyphImportGuides.some(g => g.blocks === content.blocks.length)) {
-    content = JSON.parse(DocModel.decode.decode(await glyphCodec(9,DocModel.utf8.encode(JSON.stringify(content)))));
+  if (meta.type !== "pdf" && !content.tabs?.length && apolloImportGuides.some(g => g.blocks === content.blocks.length)) {
+    content = JSON.parse(DocModel.decode.decode(await apolloCodec(9,DocModel.utf8.encode(JSON.stringify(content)))));
     needsSave = true;
   }
   showDocument(meta,content,false,store);
@@ -342,14 +343,14 @@ async function openFile(file) {
   const order = ++openRequest;
   if (file.size > 128 * 1024 * 1024) throw new Error("The maximum file size is 128 MiB");
   const extension = file.name.split(".").pop().toLowerCase();
-  if (!operations[extension]) throw new Error("Choose DOCX, DOC, PDF, TXT or Glyph");
+  if (!operations[extension]) throw new Error("Choose DOCX, DOC, PDF, TXT or Apollo");
   status("Opening " + file.name + "…");
   const bytes = new Uint8Array(await file.arrayBuffer());
   let content = bytes, importWarning = "";
   if (extension === "pdf") {
     if (!DocModel.decode.decode(bytes.subarray(0,1024)).includes("%PDF-")) throw new Error("The file is missing a PDF header");
   } else if (extension === "docx") {
-    const [model, flags] = JSON.parse(DocModel.decode.decode(await glyphCodec(10,bytes)));
+    const [model, flags] = JSON.parse(DocModel.decode.decode(await apolloCodec(10,bytes)));
     content = model;
     const structures = [
       flags.tables && "tables",
@@ -359,7 +360,7 @@ async function openFile(file) {
     ].filter(Boolean);
     if (structures.length) importWarning = "Retained in the original Word layout: " + structures.join(", ");
   } else {
-    content = JSON.parse(DocModel.decode.decode(await glyphCodec(operations[extension],bytes)));
+    content = JSON.parse(DocModel.decode.decode(await apolloCodec(operations[extension],bytes)));
   }
   if (order !== openRequest) return;
   await saveCurrent();
@@ -381,8 +382,8 @@ async function exportFile(ext) {
   const model = docTabs.snapshot();
   if (ext === "pdf") { window.print(); return; }
   if (ext === "txt") { download(continuousModel(model).blocks.map(block => block.text).join("\n"),title + ".txt","text/plain;charset=UTF-8"); return; }
-  const bytes = await glyphCodec(ext === "glyph" ? 6 : 7,DocModel.utf8.encode(JSON.stringify(model)));
-  download(bytes,title + "." + ext,ext === "glyph" ? "application/octet-stream" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  const bytes = await apolloCodec(ext === "apollo" ? 6 : 7,DocModel.utf8.encode(JSON.stringify(model)));
+  download(bytes,title + "." + ext,ext === "apollo" ? "application/octet-stream" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
   status("File copy ready");
 }
 async function editPdf() {
@@ -394,14 +395,14 @@ async function editPdf() {
   }
   status("Extracting text…");
   let bytes;
-  try { bytes = await glyphCodec(4,doc.bytes.slice()); }
+  try { bytes = await apolloCodec(4,doc.bytes.slice()); }
   catch (error) {
     if (String(error.message).includes("no extractable text")) throw new Error("This PDF has no text layer. Open its scanned pages in the viewer.");
     throw error;
   }
   if (active !== doc) return;
   await saveCurrent();
-  const copy = {...fresh(doc.title + " — text copy","document","glyph"), pdfSourceId:doc.id};
+  const copy = {...fresh(doc.title + " — text copy","document","apollo"), pdfSourceId:doc.id};
   showDocument(copy,JSON.parse(DocModel.decode.decode(bytes)),true);
   await saveCurrent();
 }
@@ -517,7 +518,7 @@ function pictureOptions() {
 }
 
 let snippets = [];
-try { snippets = JSON.parse(localStorage.getItem("glyph.snippets") || "[]"); } catch {}
+try { snippets = JSON.parse(localStorage.getItem("apollo.snippets") || "[]"); } catch {}
 function storeSnippets(items) {
   if (!Array.isArray(items) || items.length > 32) throw new Error("The library can store up to 32 snippets");
   const names = new Set();
@@ -527,7 +528,7 @@ function storeSnippets(items) {
     if (names.has(item.name)) throw new Error("That snippet name is already in use");
     names.add(item.name);
   }
-  localStorage.setItem("glyph.snippets",JSON.stringify(items)); snippets = items;
+  localStorage.setItem("apollo.snippets",JSON.stringify(items)); snippets = items;
 }
 function textSnippets() {
   restore();
@@ -575,7 +576,7 @@ function paint() {
 }
 function buildTools() {
   const menus = [
-    ["File",[["New document",newDocument],["Open…",() => $("file").click()],["Save Glyph file",() => exportFile("glyph")],["Download Word (.docx)",() => exportFile("docx")],["Download text",() => exportFile("txt")],["Print or save as PDF",() => exportFile("pdf")]]],
+    ["File",[["New document",newDocument],["Open…",() => $("file").click()],["Save Apollo file",() => exportFile("apollo")],["Download Word (.docx)",() => exportFile("docx")],["Download text",() => exportFile("txt")],["Print or save as PDF",() => exportFile("pdf")]]],
     ["Edit",[["Undo",() => command("undo")],["Redo",() => command("redo")],["Find and replace",findText],["Select all",() => { restore(); const range = document.createRange(); range.selectNodeContents(sheet); selectRange(range); }]]],
     ["View",[["Toggle ruler",() => { $("ruler").hidden = !$("ruler").hidden; }],["Toggle toolbar",() => { $("toolbar").hidden = !$("toolbar").hidden; }]]],
     ["Insert",[["Link",addLink],["Tables and page text…",editWordLayout],["Image",() => $("picture-file").click()],["Comment",comments],["Page break",() => changeParagraph(node => { if (node.dataset.pageBreak) delete node.dataset.pageBreak; else node.dataset.pageBreak = "true"; })]]],
@@ -583,7 +584,7 @@ function buildTools() {
     ["Tools",[["Command search",() => commandSearch()],["Check spelling",() => { sheet.spellcheck = !sheet.spellcheck; status(sheet.spellcheck ? "Browser spelling is on" : "Browser spelling is off"); }],["Word count",() => { updateCount(); status($("word-count").textContent); }]]],
     ["Extensions",[["Text snippets",textSnippets],["Import snippets (.json)",() => $("snippet-file").click()]]],
     ["Help",[["Keyboard shortcuts",() => panel("Keyboard shortcuts",body => {
-      const text = document.createElement("p"); text.textContent = "Ctrl+O — open a file\nCtrl+S — save a Glyph file\nCtrl+P — print or save as PDF\nCtrl+B / I / U — formatting\nCtrl+K — link\nCtrl+F — find and replace"; body.append(text);
+      const text = document.createElement("p"); text.textContent = "Ctrl+O — open a file\nCtrl+S — save an Apollo file\nCtrl+P — print or save as PDF\nCtrl+B / I / U — formatting\nCtrl+K — link\nCtrl+F — find and replace"; body.append(text);
     })]]],
     ["Share",[["Download a Word copy",() => exportFile("docx")],["Save a PDF copy",() => exportFile("pdf")]]]
   ];
@@ -668,7 +669,7 @@ $("snippet-file").onchange = () => {
     storeSnippets([...snippets,...items]); status("Snippet pack added");
   });
 };
-$("download").onclick = () => safely(() => exportFile("glyph"));
+$("download").onclick = () => safely(() => exportFile("apollo"));
 $("edit-pdf").onclick = () => safely(editPdf);
 $("original-pdf").onclick = () => safely(async () => {
   const copy = active;
@@ -686,7 +687,7 @@ $("favorite").onclick = () => { changeActiveMetadata({starred:!active.starred});
 $("title").oninput = () => {
   if (!active) return;
   changeActiveMetadata({title:$("title").value.trim() || "New document"});
-  document.title=active.title+" — Glyph";
+  document.title=active.title+" — Apollo";
 };
 $("search").oninput = () => { filter = $("search").value.trim().toLocaleLowerCase(); renderCards(); };
 document.querySelectorAll("[data-section]").forEach(node => node.onclick = () => { section = node.dataset.section; renderCards(); });
@@ -694,8 +695,8 @@ function applyTheme(theme) {
   if (!themeNames.includes(theme)) theme = "system";
   document.documentElement.dataset.theme = theme; $("theme").value = theme;
 }
-try { applyTheme(localStorage.getItem("glyph.theme")); } catch { applyTheme("system"); }
-$("theme").onchange = () => { applyTheme($("theme").value); try { localStorage.setItem("glyph.theme",$("theme").value); } catch {} };
+try { applyTheme(localStorage.getItem("apollo.theme")); } catch { applyTheme("system"); }
+$("theme").onchange = () => { applyTheme($("theme").value); try { localStorage.setItem("apollo.theme",$("theme").value); } catch {} };
 document.addEventListener("selectionchange",() => {
   const selection = getSelection();
   if (active && active.type !== "pdf" && selection.rangeCount && sheet.contains(selection.anchorNode) && sheet.contains(selection.focusNode)) {
@@ -734,7 +735,7 @@ $("tab-filter").onkeydown = event => {
 $("find-document").onclick = findText;
 $("find-close").onclick = () => closeFind();
 $("find-query").oninput = $("find-scope").onchange = () => {
-  currentHit = null; globalThis.CSS?.highlights?.delete("glyph-match"); renderFind();
+  currentHit = null; globalThis.CSS?.highlights?.delete("apollo-match"); renderFind();
 };
 $("find-next").onclick = () => stepHit(1);
 $("find-prev").onclick = () => stepHit(-1);
@@ -757,7 +758,7 @@ document.addEventListener("keydown",event => {
     event.preventDefault(); const n = docTabs.items.length; switchTab((docTabs.index+(key === "pageup" ? n-1 : 1))%n); return;
   }
   if (key === "o") { event.preventDefault(); $("file").click(); }
-  else if (active && key === "s") { event.preventDefault(); safely(() => exportFile(active.type === "pdf" ? "pdf" : "glyph")); }
+  else if (active && key === "s") { event.preventDefault(); safely(() => exportFile(active.type === "pdf" ? "pdf" : "apollo")); }
   else if (active?.type === "document" && (key === "k" || key === "f")) { event.preventDefault(); if (key === "k") addLink(); else findText(); }
 });
 document.addEventListener("visibilitychange",() => { if (document.hidden) safely(saveCurrent); });
@@ -766,7 +767,7 @@ function refreshIdleLibrary() {
 }
 window.addEventListener("focus",refreshIdleLibrary);
 window.addEventListener("storage",event => {
-  if (event.key===null || event.key.startsWith("glyph.recovery.")) refreshIdleLibrary();
+  if (event.key===null || event.key.startsWith("apollo.recovery.")) refreshIdleLibrary();
 });
 window.addEventListener("pagehide",rescueBeforeExit);
 window.addEventListener("beforeunload",event => {

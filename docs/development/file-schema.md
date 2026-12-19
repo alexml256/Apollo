@@ -1,10 +1,10 @@
-# Glyph file schema
+# Apollo file schema
 
-Glyph files are ZIP archives. Versions 1–6 store a manifest and document snapshot. Version 6 additionally stores the original Word package for source-backed documents. Native documents without a Word source continue to use the oldest version needed by their page settings and tab structure.
+Apollo files are ZIP archives. Versions 1–6 store a manifest and document snapshot. Version 6 additionally stores the original Word package for source-backed documents. Native documents without a Word source continue to use the oldest version needed by their page settings and tab structure.
 
 | Member | Contents |
 | --- | --- |
-| `manifest.json` | `format` is `glyph-document`. `version` is the schema number. |
+| `manifest.json` | `format` is `apollo-document`. `version` is the schema number. |
 | `document.json` | At least one ordered block, plus optional `page`, `tabs`, and `active_tab`. |
 | `source/word.docx` | Original Word bytes in version 6. |
 | `source/paragraphs.json` | Original editable paragraph IDs in projection order in version 6. |

@@ -3,7 +3,7 @@ use std::{
     sync::Arc,
 };
 
-use glyph_document::Document;
+use apollo_document::Document;
 use hayro::{
     PixmapSettings, RenderCache, RenderSettings,
     hayro_interpret::InterpreterSettings,

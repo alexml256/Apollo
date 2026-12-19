@@ -1,4 +1,4 @@
-# Where Glyph runs its code
+# Where Apollo runs its code
 
 | Layer | Desktop | Browser |
 | --- | --- | --- |

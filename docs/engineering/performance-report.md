@@ -1,4 +1,4 @@
-# Glyph performance report
+# Apollo performance report
 
 Recorded on December 6, 2026. Both native series used the same Windows x64 environment, a private Win32 desktop, and identical synthetic fixtures. Launch includes process creation and application paint. Input latency starts when the harness posts a character and ends at the frame event that includes it. The second series used a build with file reading and rendering changes. Later selection-history and recovery fixes underwent functional checks. System load and filesystem cache can vary between runs.
 

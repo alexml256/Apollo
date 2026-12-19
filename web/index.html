@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Glyph</title>
-<link rel="icon" href="../assets/branding/glyph-mark.png">
+<title>Apollo</title>
+<link rel="icon" href="../assets/branding/apollo-favicon.ico">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header>
-  <button class="brand" id="home" title="Glyph library">
-    <img class="brand-light" src="../assets/branding/glyph-mark.png" alt="">
-    <img class="brand-dark" src="../assets/branding/glyph-mark-dark.png" alt="">
-    <strong>Glyph</strong>
+  <button class="brand" id="home" title="Apollo library">
+    <img class="brand-light" src="../assets/branding/apollo-mark.png" alt="">
+    <img class="brand-dark" src="../assets/branding/apollo-mark-dark.png" alt="">
+    <strong>Apollo</strong>
   </button>
   <div id="doc-title" hidden><input id="title" aria-label="Document title" maxlength="150"><button id="favorite" aria-label="Add to favorites">☆</button></div>
   <span class="spacer"></span>
@@ -50,7 +50,7 @@
     <div class="section-head"><h1 id="section-heading">Your workspace</h1><input type="search" id="search" aria-label="Search documents" placeholder="Search documents"></div>
     <div id="quick" class="quick">
       <button id="new" class="quick-card"><span class="tile-icon">＋</span><strong>New document</strong><small>Start with a blank page</small></button>
-      <button id="open" class="quick-card"><span class="tile-icon">↥</span><strong>Open a file</strong><small>Word, PDF, Glyph or text</small></button>
+      <button id="open" class="quick-card"><span class="tile-icon">↥</span><strong>Open a file</strong><small>Word, PDF, Apollo or text</small></button>
     </div>
     <div class="section-head"><h2 id="collection-heading">Recently opened</h2><button id="list-view" aria-label="List view" aria-pressed="false">List</button></div>
     <div id="cards" class="cards"></div><button id="more-documents" hidden>Show more</button><p id="empty"></p>
@@ -82,13 +82,14 @@
 <main id="pdf" hidden><div class="pdf-bar"><button id="edit-pdf">Make an editable text copy</button><button id="save-pdf">Download original PDF</button></div><iframe title="PDF pages" id="pdf-pages"></iframe></main>
 <footer><span class="lamp" aria-hidden="true"></span><span id="status" role="status">Opening library…</span><span id="import-warning" role="note" hidden></span><span class="spacer"></span><span id="word-count"></span></footer>
 <dialog id="dialog"><form method="dialog"><div class="section-head"><h2 id="dialog-title"></h2><button value="cancel" aria-label="Close">×</button></div><div id="dialog-body"></div></form></dialog>
-<input type="file" id="file" accept=".glyph,.docx,.doc,.pdf,.txt" hidden>
+<input type="file" id="file" accept=".apollo,.docx,.doc,.pdf,.txt" hidden>
 <input type="file" id="picture-file" accept="image/png,image/jpeg" hidden>
 <input type="file" id="snippet-file" accept=".json" hidden>
 <script type="application/json" id="import-tab-guides">[]</script>
 <script src="engine.js"></script>
 <script src="codec.js"></script>
 <script src="model.js"></script>
+<script src="migrate.js"></script>
 <script src="preview.js"></script>
 <script src="library.js"></script>
 <script src="tabs.js"></script>

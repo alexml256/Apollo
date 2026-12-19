@@ -30,7 +30,7 @@ pub(crate) fn request_input_frame(window: &Window) {
 
 pub(crate) fn set_window_icon(window: &Window) {
     // Win32 interprets low-word pointer values as resource IDs.
-    const GLYPH_ICON: PCWSTR = PCWSTR(std::ptr::without_provenance(1));
+    const APOLLO_ICON: PCWSTR = PCWSTR(std::ptr::without_provenance(1));
 
     let Ok(handle) = HasWindowHandle::window_handle(window) else {
         return;
@@ -53,7 +53,7 @@ pub(crate) fn set_window_icon(window: &Window) {
         ] {
             if let Ok(icon) = LoadImageW(
                 Some(HINSTANCE(module.0)),
-                GLYPH_ICON,
+                APOLLO_ICON,
                 IMAGE_ICON,
                 GetSystemMetrics(width),
                 GetSystemMetrics(height),

@@ -1,4 +1,8 @@
-# Glyph roadmap
+# Apollo roadmap
+
+## v0.2.0
+
+The Apollo name, logo, and icons; the `.apollo` native format; and adoption of the library, settings, and drafts of an earlier release on first launch.
 
 ## v0.1.0
 

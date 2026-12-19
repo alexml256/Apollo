@@ -7,13 +7,13 @@ const {browserType,offlinePage}=require("./test_offline.cjs");
 async function main(){
   const [html,word,output]=process.argv.slice(2);
   const data=(await fs.readFile(word)).toString("base64");
-  const browser=await browserType.launch({headless:true,executablePath:process.env.GLYPH_TEST_BROWSER||undefined});
+  const browser=await browserType.launch({headless:true,executablePath:process.env.APOLLO_TEST_BROWSER||undefined});
   try{
     const page=await offlinePage(browser);
     await page.goto(pathToFileURL(path.resolve(html)).href);
     const exercise=async(loops)=>page.evaluate(async({data,loops})=>{
       const base=Uint8Array.from(atob(data),x=>x.charCodeAt(0));
-      for(let i=0;i<loops;i++) await glyphCodec(2,base.slice());
+      for(let i=0;i<loops;i++) await apolloCodec(2,base.slice());
     },{data,loops});
     await exercise(1);
     const outer=await browser.newBrowserCDPSession();
@@ -50,7 +50,7 @@ async function main(){
       return stack.reverse();
     });
     const endValue=weights.reduce((n,x)=>n+x,0);
-    const file={exporter:"Glyph worker benchmark",shared:{frames},profiles:[{type:"sampled",name:"60 warm DOCX conversions",unit:"microseconds",startValue:0,endValue,samples,weights}]};
+    const file={exporter:"Apollo worker benchmark",shared:{frames},profiles:[{type:"sampled",name:"60 warm DOCX conversions",unit:"microseconds",startValue:0,endValue,samples,weights}]};
     await fs.writeFile(output,JSON.stringify(file));
     console.log(samples.length+" CPU samples across 60 synthetic Word imports");
   }finally{await browser.close();}

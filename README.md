@@ -1,42 +1,42 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/glyph-readme-dark.png">
-    <img src="assets/branding/glyph-readme-light.png" width="216" height="216" alt="Glyph logo">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/apollo-readme-dark.png">
+    <img src="assets/branding/apollo-readme-light.png" width="216" height="216" alt="Apollo logo">
   </picture>
 </p>
-<h1 align="center">Glyph</h1>
+<h1 align="center">Apollo</h1>
 <p align="center"><strong>Documents at native speed.</strong></p>
 <p align="center">
   A fast, open-source, local-first document editor built with Rust.<br>
   Native performance, offline editing, and full ownership of your documents.
 </p>
 <p align="center">
-  <a href="https://overhumannn.github.io/Glyph/"><strong>Try Glyph in your browser</strong></a> ·
-  <a href="#get-glyph">Download v0.1.0</a> ·
+  <a href="https://alexml256.github.io/Apollo/"><strong>Try Apollo in your browser</strong></a> ·
+  <a href="#get-apollo">Download v0.2.0</a> ·
   <a href="#measured-performance">Benchmarks</a>
 </p>
-<p align="center"><a href="LICENSE">Apache 2.0</a> · <a href="https://github.com/Overhumannn/Glyph/releases/tag/v0.1.0">Release notes</a></p>
+<p align="center"><a href="LICENSE">Apache 2.0</a> · <a href="https://github.com/alexml256/Apollo/releases/tag/v0.2.0">Release notes</a></p>
 
-## Get Glyph
+## Get Apollo
 
 | Platform | Get started |
 | --- | --- |
-| **Windows x64** | Run the installer and open Glyph from Start. [Installer](https://github.com/Overhumannn/Glyph/releases/download/v0.1.0/Glyph-0.1.0-windows-x64-setup.exe) · [Portable ZIP](https://github.com/Overhumannn/Glyph/releases/download/v0.1.0/Glyph-0.1.0-windows-x64.zip) |
-| **Ubuntu 24.04 x86-64** | Install the DEB or use the AppImage on a compatible system. [DEB](https://github.com/Overhumannn/Glyph/releases/download/v0.1.0/Glyph-0.1.0-linux-amd64.deb) · [AppImage](https://github.com/Overhumannn/Glyph/releases/download/v0.1.0/Glyph-0.1.0-linux-x86_64.AppImage) |
-| **Offline browser** | Extract the ZIP and open `Glyph.html` in Chrome, Edge, or Firefox. [Web ZIP](https://github.com/Overhumannn/Glyph/releases/download/v0.1.0/Glyph-0.1.0-web.zip) |
+| **Windows x64** | Run the installer and open Apollo from Start. [Installer](https://github.com/alexml256/Apollo/releases/download/v0.2.0/Apollo-0.2.0-windows-x64-setup.exe) · [Portable ZIP](https://github.com/alexml256/Apollo/releases/download/v0.2.0/Apollo-0.2.0-windows-x64.zip) |
+| **Ubuntu 24.04 x86-64** | Install the DEB or use the AppImage on a compatible system. [DEB](https://github.com/alexml256/Apollo/releases/download/v0.2.0/Apollo-0.2.0-linux-amd64.deb) · [AppImage](https://github.com/alexml256/Apollo/releases/download/v0.2.0/Apollo-0.2.0-linux-x86_64.AppImage) |
+| **Offline browser** | Extract the ZIP and open `Apollo.html` in Chrome, Edge, or Firefox. [Web ZIP](https://github.com/alexml256/Apollo/releases/download/v0.2.0/Apollo-0.2.0-web.zip) |
 
-Windows packages are unsigned. [Installation guide](docs/getting-started/installation.md) · [Release checksums](https://github.com/Overhumannn/Glyph/releases/download/v0.1.0/SHA256SUMS.txt)
+Windows packages are unsigned. Apollo adopts the library, settings, and drafts of an earlier release on first launch. Documents saved in the earlier native format do not open; export them as Word or text first. [Installation guide](docs/getting-started/installation.md) · [Release checksums](https://github.com/alexml256/Apollo/releases/download/v0.2.0/SHA256SUMS.txt)
 
-<p align="center"><img src="assets/demos/glyph.gif" width="960" alt="Glyph edits and exports a synthetic Word document, searches nested tabs, updates a table, and views a PDF"></p>
+<p align="center"><img src="assets/demos/apollo.gif" width="960" alt="Apollo edits and exports a synthetic Word document, searches nested tabs, updates a table, and views a PDF"></p>
 
-## Working in Glyph
+## Working in Apollo
 
-Glyph is an early alternative to traditional document editors for everything from quick notes to long documents.
+Apollo is an early alternative to traditional document editors for everything from quick notes to long documents.
 
 - **Write and organize.** Format text, split a document into nested tabs, jump to headings, and search across sections.
 - **Work with Microsoft Word.** Open and edit `.docx` and export supported changes back to Word. Compatible edits retain the original Word package. Older `.doc` files can be imported as text.
 - **Read and reuse PDFs.** View the original pages or make an editable copy from the text layer when one is available.
-- **Keep editable copies.** Save formatted text, images, and nested tabs in `.glyph`. Open and export plain UTF-8 text.
+- **Keep editable copies.** Save formatted text, images, and nested tabs in `.apollo`. Open and export plain UTF-8 text.
 
 [User guide](docs/getting-started/user-guide.md) · [File format compatibility](docs/compatibility/file-formats.md) · [Known limitations](docs/compatibility/known-limitations.md)
 
@@ -63,11 +63,11 @@ The figures come from fixed synthetic workloads in one Windows test environment.
 The library and editor below show the English interface on `main` with synthetic documents.
 
 <p align="center">
-  <a href="assets/screenshots/library-dark.png"><img src="assets/screenshots/library-dark.png" width="1200" alt="Glyph library with local Word, PDF, Glyph, and text files"></a>
+  <a href="assets/screenshots/library-dark.png"><img src="assets/screenshots/library-dark.png" width="1200" alt="Apollo library with local Word, PDF, Apollo, and text files"></a>
 </p>
 
 <p align="center">
-  <a href="assets/screenshots/editor.png"><img src="assets/screenshots/editor.png" width="1200" alt="Glyph editor with nested document tabs, a heading outline, and formatting controls"></a>
+  <a href="assets/screenshots/editor.png"><img src="assets/screenshots/editor.png" width="1200" alt="Apollo editor with nested document tabs, a heading outline, and formatting controls"></a>
 </p>
 
 [Light library](assets/screenshots/library-light.png) · [Document outline](assets/screenshots/outline.png) · [Table editor](assets/screenshots/table.png) · [PDF viewer](assets/screenshots/pdf.png)
@@ -82,7 +82,7 @@ The Rust-native desktop app uses GPUI. A shared Rust engine defines the document
 <summary>Project layout</summary>
 
 ~~~text
-Glyph/
+Apollo/
 ├── crates/
 │   ├── app/          Native editor and Windows launcher
 │   ├── document/     Model, tabs, and transactions

@@ -1,5 +1,5 @@
-use glyph_document::{Editor, Selection, TabbedEditor};
-use glyph_formats::{import_docx, write_docx};
+use apollo_document::{Editor, Selection, TabbedEditor};
+use apollo_formats::{import_docx, write_docx};
 use std::{
     collections::BTreeMap,
     fs,
@@ -29,18 +29,18 @@ fn loose_pack(parts: BTreeMap<String, Vec<u8>>) -> Vec<u8> {
     }
     z.finish().unwrap().into_inner()
 }
-fn save(doc: &glyph_document::Document) -> Vec<u8> {
+fn save(doc: &apollo_document::Document) -> Vec<u8> {
     let mut out = Cursor::new(Vec::new());
     write_docx(&mut out, doc).unwrap();
     out.into_inner()
 }
 #[test]
-fn untouched_word_is_identical_even_after_a_glyph_save_and_reopen() {
+fn untouched_word_is_identical_even_after_an_apollo_save_and_reopen() {
     let (doc, _) = import_docx(FIXTURE).unwrap();
     let dir = tempdir().unwrap();
-    let path = dir.path().join("copy.glyph");
-    glyph_storage::save(&path, &doc, false).unwrap();
-    let stored = glyph_storage::open(&path).unwrap();
+    let path = dir.path().join("copy.apollo");
+    apollo_storage::save(&path, &doc, false).unwrap();
+    let stored = apollo_storage::open(&path).unwrap();
     let book = TabbedEditor::new(Editor::new(stored).unwrap());
     assert_eq!(save(&book.snapshot()), FIXTURE);
 }
@@ -139,7 +139,7 @@ fn incompatible_changes_leave_existing_destination_untouched() {
     let dir = tempdir().unwrap();
     let dest = dir.path().join("existing.docx");
     fs::write(&dest, FIXTURE).unwrap();
-    assert!(glyph_formats::export_docx(&dest, editor.document(), true).is_err());
+    assert!(apollo_formats::export_docx(&dest, editor.document(), true).is_err());
     assert_eq!(fs::read(dest).unwrap(), FIXTURE);
 }
 
@@ -188,7 +188,7 @@ fn editing_a_body_run_preserves_numbering_hyperlinks_notes_media_and_properties(
         ("word/numbering.xml",r#"<w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:num w:numId="7"><w:abstractNumId w:val="1"/></w:num></w:numbering>"#.as_bytes()),
         ("word/footnotes.xml",b"<notes>Protected note</notes>"),
         ("docProps/custom.xml",b"<properties>Private to this file</properties>"),
-        ("word/media/image2.png",include_bytes!("../../../assets/branding/glyph-mark.png").as_slice()),
+        ("word/media/image2.png",include_bytes!("../../../assets/branding/apollo-mark.png").as_slice()),
     ] { package.insert(name.into(),bytes.to_vec()); }
     let (doc, _) = import_docx(&loose_pack(package.clone())).unwrap();
     let cell = doc

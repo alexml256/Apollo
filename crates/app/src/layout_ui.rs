@@ -1,5 +1,5 @@
-use glyph_document::BlockId;
-use glyph_formats::{LayoutChange, WordLayout, change_word_layout, inspect_word_layout};
+use apollo_document::BlockId;
+use apollo_formats::{LayoutChange, WordLayout, change_word_layout, inspect_word_layout};
 use gpui::{Context, Div, Window, div, prelude::*, px, rgb};
 
 use crate::{Workspace, controls::Menu, search::text_field, theme::Theme, ui::command};

@@ -136,7 +136,7 @@ dialog { background:var(--panel); color:var(--ink); border:1px solid var(--edge)
 #desk::-webkit-scrollbar-thumb, #tab-list::-webkit-scrollbar-thumb, .library-main::-webkit-scrollbar-thumb { min-height:28px; border:3px solid var(--panel); border-radius:9px; background:var(--muted) }
 #desk::-webkit-scrollbar-thumb:hover, #tab-list::-webkit-scrollbar-thumb:hover, .library-main::-webkit-scrollbar-thumb:hover { background:var(--accent) }
 @supports not selector(::-webkit-scrollbar) { #desk,#tab-list,.library-main { scrollbar-color:var(--muted) var(--panel) } }
-::highlight(glyph-match) { background:#ffd74b; color:#241d04 }
+::highlight(apollo-match) { background:#ffd74b; color:#241d04 }
 #print-document { display:none }
 @media (max-width:700px) { #editor-body { flex-direction:column } #tab-rail { width:100%; max-height:30vh; padding:5px 10px; display:grid; grid-template-columns:auto minmax(68px,1fr) auto; gap:4px; border-right:0; border-bottom:1px solid var(--edge) } #tab-list { grid-column:1/-1; grid-row:2; min-height:0; overflow:auto; max-height:18vh } #find-document { border:0;font-size:12px } .rail-header { font-size:12px } }
 @media print { #editor-body,#tab-rail,#find-bar { display:none!important } #print-document { display:block } #print-document .document-sheet { background:white; width:auto; color:black; min-height:0!important; padding:0!important; border:0; box-shadow:none } }

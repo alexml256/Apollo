@@ -56,10 +56,10 @@ pub(crate) fn load(paths: Vec<PathBuf>, mut emit: impl FnMut(PathBuf, Option<Pre
     let _ = child.wait();
 }
 fn start() -> io::Result<Child> {
-    let engine = std::env::current_exe()?.with_file_name("Glyph.exe");
+    let engine = std::env::current_exe()?.with_file_name("Apollo.exe");
     Command::new(engine)
         .arg("--library-previews")
-        .env_remove("GLYPH_PERF_FILE")
+        .env_remove("APOLLO_PERF_FILE")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())

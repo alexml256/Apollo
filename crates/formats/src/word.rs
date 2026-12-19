@@ -4,10 +4,10 @@ use std::{
     sync::Arc,
 };
 
-use base64::{Engine as _, engine::general_purpose::STANDARD};
-use glyph_document::{
+use apollo_document::{
     Alignment, Document, Kind, List, PageSetup, Paragraph, ParagraphFormat, Style,
 };
+use base64::{Engine as _, engine::general_purpose::STANDARD};
 use roxmltree::{Document as Xml, Node};
 use zip::ZipArchive;
 
@@ -17,7 +17,7 @@ const INVALID: FormatError = FormatError::Invalid("DOCX");
 
 type Element<'a> = Node<'a, 'a>;
 
-/// Source structures that an editable Glyph copy flattens or leaves out.
+/// Source structures that an editable Apollo copy flattens or leaves out.
 #[derive(Default, serde::Serialize)]
 pub struct WordWarnings {
     pub tables: bool,
@@ -50,7 +50,7 @@ pub fn import(data: &[u8]) -> Result<(Document, bool), FormatError> {
 pub fn import_with_warnings(data: &[u8]) -> Result<(Document, WordWarnings), FormatError> {
     let (mut document, warnings) = projection(data, &mut Vec::new())?;
     let paragraphs = document.blocks().iter().map(|p| p.id()).collect();
-    document.set_word_source(Some(Arc::new(glyph_document::WordSource {
+    document.set_word_source(Some(Arc::new(apollo_document::WordSource {
         package: STANDARD.encode(data).into(),
         paragraphs,
     })));
@@ -427,7 +427,7 @@ pub(super) fn projection(
                         .map(str::to_owned)
                         .unwrap_or_else(|| format!("Section {index}"))
                 };
-                glyph_document::TabSection {
+                apollo_document::TabSection {
                     start,
                     name,
                     depth: u8::from(index != 0),

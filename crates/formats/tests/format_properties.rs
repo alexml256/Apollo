@@ -1,4 +1,4 @@
-use glyph_formats::{import_docx, write_docx};
+use apollo_formats::{import_docx, write_docx};
 use std::io::{Cursor, Write};
 use zip::{CompressionMethod, ZipWriter, write::SimpleFileOptions};
 
@@ -56,9 +56,9 @@ fn generated_word_packages_round_trip_across_unicode_and_compression() {
         let input = zip.finish().unwrap().into_inner();
         let (doc, _) = import_docx(&input).unwrap();
         assert_eq!(doc.blocks().len(), paragraphs as usize, "case {case}");
-        let mut glyph = Cursor::new(Vec::new());
-        glyph_storage::encode(&mut glyph, &doc).unwrap();
-        let reopened = glyph_storage::decode(glyph.get_ref()).unwrap();
+        let mut apollo = Cursor::new(Vec::new());
+        apollo_storage::encode(&mut apollo, &doc).unwrap();
+        let reopened = apollo_storage::decode(apollo.get_ref()).unwrap();
         assert_eq!(reopened.plain_text(), doc.plain_text(), "case {case}");
         let mut out = Cursor::new(Vec::new());
         write_docx(&mut out, &reopened).unwrap();

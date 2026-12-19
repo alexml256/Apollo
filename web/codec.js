@@ -1,5 +1,5 @@
 // The worker owns the Rust instance. All document bytes stay in this browser.
-function runGlyphCodec() {
+function runApolloCodec() {
   let ready;
   self.onmessage = async ({data}) => {
     if (data.module) {
@@ -24,7 +24,7 @@ function runGlyphCodec() {
           view().setUint32(written, size, true);
           return 0;
         },
-        proc_exit(code) { throw new Error("Glyph module exited with code " + code); }
+        proc_exit(code) { throw new Error("Apollo module exited with code " + code); }
       };
       let bytes;
       if (typeof Uint8Array.fromBase64==="function") bytes=Uint8Array.fromBase64(data.module);
@@ -60,13 +60,13 @@ function runGlyphCodec() {
   };
 }
 
-const glyphImportGuides = JSON.parse(document.getElementById("import-tab-guides").textContent);
-const glyphCodec = (() => {
+const apolloImportGuides = JSON.parse(document.getElementById("import-tab-guides").textContent);
+const apolloCodec = (() => {
   const pending = new Map();
   let next = 0;
   let worker;
   function start() {
-    const url = URL.createObjectURL(new Blob(["(" + runGlyphCodec.toString() + ")()"], {type:"text/javascript"}));
+    const url = URL.createObjectURL(new Blob(["(" + runApolloCodec.toString() + ")()"], {type:"text/javascript"}));
     worker = new Worker(url);
     URL.revokeObjectURL(url);
     worker.onmessage = ({data}) => {
@@ -82,7 +82,7 @@ const glyphCodec = (() => {
       worker.terminate();
       worker = undefined;
     };
-    worker.postMessage({module:GLYPH_ENGINE,guides:glyphImportGuides});
+    worker.postMessage({module:APOLLO_ENGINE,guides:apolloImportGuides});
   }
   return function convert(operation, bytes) {
     if (!worker) start();

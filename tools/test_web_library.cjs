@@ -1,4 +1,4 @@
-// Run with Playwright installed. Pass the generated Glyph.html as the first argument.
+// Run with Playwright installed. Pass the generated Apollo.html as the first argument.
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
@@ -7,7 +7,7 @@ const {browserType, offlinePage} = require("./test_offline.cjs");
 async function main() {
   const browser = await browserType.launch({
     headless: true,
-    executablePath: process.env.GLYPH_TEST_BROWSER || undefined,
+    executablePath: process.env.APOLLO_TEST_BROWSER || undefined,
   });
   try {
     const page = await offlinePage(browser);
@@ -78,7 +78,7 @@ async function main() {
     await page.waitForFunction(() => Boolean(window.testAttachment));
     const shared = await page.evaluate(async () => {
       const { name, bytes } = window.testAttachment;
-      const opened = JSON.parse(new TextDecoder().decode(await glyphCodec(2, Uint8Array.from(bytes))));
+      const opened = JSON.parse(new TextDecoder().decode(await apolloCodec(2, Uint8Array.from(bytes))));
       return { name, text: JSON.stringify(opened) };
     });
     assert.equal(shared.name, "Проект.docx");

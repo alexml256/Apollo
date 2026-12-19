@@ -39,9 +39,9 @@ def inspect(name, data, markers, nesting=0):
         errors.add("invalid executable header")
     if suffix == ".wasm" and not data.startswith(b"\x00asm"):
         errors.add("invalid WASM header")
-    if path.name.lower() == "glyph.html":
+    if path.name.lower() == "apollo.html":
         guide = re.search(rb'<script type="application/json" id="import-tab-guides">(.*?)</script>', data, re.S)
-        module = re.search(rb'const GLYPH_ENGINE = "([A-Za-z0-9+/=]+)"', data)
+        module = re.search(rb'const APOLLO_ENGINE = "([A-Za-z0-9+/=]+)"', data)
         if guide is None or json.loads(guide[1]) != []:
             errors.add("missing or populated local tab guide")
         if module is None:

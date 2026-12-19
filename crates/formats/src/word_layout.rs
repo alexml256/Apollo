@@ -1,8 +1,8 @@
-//! Basic layout operations on the original Word package. The editable body remains a Glyph document.
+//! Basic layout operations on the original Word package. The editable body remains an Apollo document.
 use std::{collections::BTreeMap, fmt::Write as _, io::Cursor};
 
+use apollo_document::{BlockId, Document, Editor, Selection, TabbedEditor};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use glyph_document::{BlockId, Document, Editor, Selection, TabbedEditor};
 use roxmltree::{Document as Xml, Node};
 use serde::{Deserialize, Serialize};
 use zip::{ZipArchive, ZipWriter, write::SimpleFileOptions};

@@ -1,4 +1,4 @@
-use glyph_document::Kind;
+use apollo_document::Kind;
 use gpui::{
     Context, Div, ElementId, FontWeight, MouseButton, PathBuilder, Pixels, Resource, SharedString,
     Stateful, Window, canvas, div, img, point, prelude::*, px, rgb,
@@ -13,8 +13,8 @@ use crate::{
 
 #[derive(Clone, Copy, Eq, Hash, PartialEq)]
 pub(crate) enum Branch {
-    Tab(glyph_document::BlockId),
-    Heading(glyph_document::BlockId),
+    Tab(apollo_document::BlockId),
+    Heading(apollo_document::BlockId),
 }
 
 fn heading_level(kind: Kind) -> Option<u8> {
@@ -56,7 +56,7 @@ impl Render for Workspace {
             Screen::Pdf => self.pdf_screen(theme, window, cx).into_any_element(),
         };
         div()
-            .id("glyph")
+            .id("apollo")
             .relative()
             .track_focus(&self.focus)
             .on_key_down(cx.listener(Self::key_down))
@@ -334,14 +334,14 @@ impl Workspace {
     }
 
     pub(crate) fn theme_button(&self, theme: Theme, cx: &mut Context<Self>) -> impl IntoElement {
-        let glyph = Icon::Palette;
+        let mark = Icon::Palette;
         command("appearance", theme, self.theme_open, true)
             .size(px(34.))
             .justify_center()
             .px_0()
             .border_1()
             .border_color(rgb(theme.line))
-            .child(icon(glyph, theme.muted))
+            .child(icon(mark, theme.muted))
             .tooltip(move |_, cx| {
                 cx.new(|_| Tip {
                     text: "Appearance".into(),
@@ -795,7 +795,7 @@ pub(crate) fn brand(theme: Theme) -> Div {
             div()
                 .text_size(px(18.))
                 .font_weight(FontWeight::BOLD)
-                .child("Glyph"),
+                .child("Apollo"),
         )
 }
 

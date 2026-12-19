@@ -1,4 +1,4 @@
-//! Local Word and PDF format adapters for Glyph.
+//! Local Word and PDF format adapters for Apollo.
 
 mod legacy;
 mod pdf;
@@ -18,8 +18,8 @@ use std::{
     sync::Arc,
 };
 
+use apollo_document::{Document, DocumentError, ImageType, Picture};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use glyph_document::{Document, DocumentError, ImageType, Picture};
 use image::{ImageFormat, ImageReader, Limits};
 use thiserror::Error;
 
@@ -41,9 +41,9 @@ const FILE_LIMIT: u64 = 128 * 1024 * 1024;
 
 #[derive(Debug, Error)]
 pub enum FormatError {
-    #[error("choose a .glyph, .docx, .doc, .pdf, or UTF-8 .txt file")]
+    #[error("choose a .apollo, .docx, .doc, .pdf, or UTF-8 .txt file")]
     Extension,
-    #[error("this file is larger than Glyph can open")]
+    #[error("this file is larger than Apollo can open")]
     TooLarge,
     #[error("this file is password-protected")]
     Encrypted,
@@ -56,7 +56,7 @@ pub enum FormatError {
     #[error("could not render this PDF page")]
     Render,
     #[error(
-        "Word export stopped to protect the source structure ({0}). Save your changes as .glyph."
+        "Word export stopped to protect the source structure ({0}). Save your changes as .apollo."
     )]
     WordConflict(&'static str),
     #[error("could not prepare {0} for export")]
@@ -64,7 +64,7 @@ pub enum FormatError {
     #[error("{0}")]
     Io(#[from] io::Error),
     #[error("{0}")]
-    Storage(#[from] glyph_storage::StorageError),
+    Storage(#[from] apollo_storage::StorageError),
     #[error("{0}")]
     Document(#[from] DocumentError),
     #[error("invalid Word ZIP package: {0}")]
@@ -73,7 +73,7 @@ pub enum FormatError {
 
 #[cfg(not(target_family = "wasm"))]
 pub enum Opened {
-    Glyph(Document),
+    Apollo(Document),
     Imported(Document, String),
     Pdf(Pdf, PdfPage),
 }
@@ -92,7 +92,7 @@ pub fn open(path: &Path) -> Result<Opened, FormatError> {
     let (document, notice) = open_editable(path)?;
     Ok(match notice {
         Some(message) => Opened::Imported(document, message),
-        None => Opened::Glyph(document),
+        None => Opened::Apollo(document),
     })
 }
 
@@ -104,9 +104,9 @@ pub fn open_editable(path: &Path) -> Result<(Document, Option<String>), FormatEr
         .and_then(|ext| ext.to_str())
         .unwrap_or_default();
     match extension.to_ascii_lowercase().as_str() {
-        "glyph" => Ok((glyph_storage::open(path)?, None)),
+        "apollo" => Ok((apollo_storage::open(path)?, None)),
         "txt" => Ok((
-            glyph_storage::import_text(path)?,
+            apollo_storage::import_text(path)?,
             Some("Text imported".into()),
         )),
         "docx" => {

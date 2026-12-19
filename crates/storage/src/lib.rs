@@ -1,4 +1,4 @@
-//! Versioned local file storage for the Glyph editor.
+//! Versioned local file storage for the Apollo editor.
 
 #[cfg(not(target_family = "wasm"))]
 pub mod recovery;
@@ -9,14 +9,14 @@ use std::{
     path::Path,
 };
 
+use apollo_document::{BlockId, Document, DocumentError, WordSource};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use glyph_document::{BlockId, Document, DocumentError, WordSource};
 use serde::{Deserialize, Serialize};
 use tempfile::NamedTempFile;
 use thiserror::Error;
 use zip::{CompressionMethod, ZipArchive, ZipWriter, result::ZipError, write::SimpleFileOptions};
 
-const FORMAT: &str = "glyph-document";
+const FORMAT: &str = "apollo-document";
 const VERSION: u32 = 6;
 const WORD_LIMIT: u64 = 128 << 20;
 const WORD: &str = "source/word.docx";
@@ -35,11 +35,11 @@ struct Manifest {
 
 #[derive(Debug, Error)]
 pub enum StorageError {
-    #[error("choose a filename ending in .glyph")]
+    #[error("choose a filename ending in .apollo")]
     Extension,
-    #[error("this file does not match the Glyph container format")]
+    #[error("this file does not match the Apollo container format")]
     InvalidContainer,
-    #[error("Glyph file version {0} is unsupported")]
+    #[error("Apollo file version {0} is unsupported")]
     UnsupportedVersion(u32),
     #[error("the document exceeds the prototype's 24 MiB limit")]
     TooLarge,
@@ -55,7 +55,7 @@ pub enum StorageError {
     Utf8(#[from] std::string::FromUtf8Error),
 }
 
-/// Reads a .glyph archive through bounded buffers. Entries are never extracted.
+/// Reads a .apollo archive through bounded buffers. Entries are never extracted.
 pub fn open(path: &Path) -> Result<Document, StorageError> {
     let bytes = read_limited(File::open(path)?, ARCHIVE_LIMIT)?;
     decode(&bytes)
@@ -108,7 +108,7 @@ pub fn save(path: &Path, document: &Document, replace_existing: bool) -> Result<
     if !path
         .extension()
         .and_then(|ext| ext.to_str())
-        .is_some_and(|ext| ext.eq_ignore_ascii_case("glyph"))
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("apollo"))
     {
         return Err(StorageError::Extension);
     }

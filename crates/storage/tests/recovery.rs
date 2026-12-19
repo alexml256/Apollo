@@ -1,5 +1,5 @@
-use glyph_document::{Document, Editor};
-use glyph_storage::recovery::{Session, recover_next};
+use apollo_document::{Document, Editor};
+use apollo_storage::recovery::{Session, recover_next};
 use std::fs;
 
 #[test]
@@ -62,9 +62,9 @@ fn write_failure_and_corrupt_objects_do_not_destroy_the_previous_generation() {
 #[test]
 fn a_failed_retirement_preserves_the_lock_and_accepts_later_checkpoints() {
     let root = tempfile::tempdir().unwrap();
-    let mut session = glyph_storage::recovery::Session::create(root.path()).unwrap();
+    let mut session = apollo_storage::recovery::Session::create(root.path()).unwrap();
     session
-        .checkpoint(&glyph_document::Document::from_text("first"))
+        .checkpoint(&apollo_document::Document::from_text("first"))
         .unwrap();
     let dir = std::fs::read_dir(root.path())
         .unwrap()
@@ -76,18 +76,18 @@ fn a_failed_retirement_preserves_the_lock_and_accepts_later_checkpoints() {
     assert!(session.retire().is_err());
     assert!(!session.is_closed());
     session
-        .checkpoint(&glyph_document::Document::from_text(
+        .checkpoint(&apollo_document::Document::from_text(
             "after retirement write failure",
         ))
         .unwrap();
     assert!(
-        glyph_storage::recovery::recover_next(root.path())
+        apollo_storage::recovery::recover_next(root.path())
             .unwrap()
             .is_none()
     );
     std::fs::remove_dir(dir.join("closed")).unwrap();
     drop(session);
-    let (_, doc) = glyph_storage::recovery::recover_next(root.path())
+    let (_, doc) = apollo_storage::recovery::recover_next(root.path())
         .unwrap()
         .unwrap();
     assert_eq!(doc.plain_text(), "after retirement write failure");

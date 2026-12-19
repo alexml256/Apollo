@@ -60,8 +60,8 @@ if __name__ == "__main__":
         result=call(session+"/execute/async",{"script":"""
           const done=arguments[arguments.length-1];
           const input=Uint8Array.from(atob(arguments[0]),x=>x.charCodeAt(0));
-          (async()=>{const [doc]=JSON.parse(new TextDecoder().decode(await glyphCodec(10,input.slice())));
-          const packed=await glyphCodec(7,new TextEncoder().encode(JSON.stringify(doc)));
+          (async()=>{const [doc]=JSON.parse(new TextDecoder().decode(await apolloCodec(10,input.slice())));
+          const packed=await apolloCodec(7,new TextEncoder().encode(JSON.stringify(doc)));
           done(packed.length===input.length && packed.every((x,i)=>x===input[i]));})().catch(e=>done(String(e)));
         ""","args":[base64.b64encode(fixture.read_bytes()).decode()]})
         if result is not True: raise RuntimeError(f"Safari Word round trip failed: {result}")

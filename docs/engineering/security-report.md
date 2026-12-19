@@ -1,5 +1,9 @@
 # Security and licensing
 
+## v0.2.0 release checks
+
+The rename adds no dependency and changes no data path outside the user's own folders. The release workflow repeats the locked dependency audit, the license review, and the distribution screens for the build outputs, the embedded WebAssembly, the source archive, and the installed packages. The browser build embeds the new icon files and keeps an empty local import guide. Adoption reads the previous names from the browser profile and the per-user data folder and removes each previous entry after its copy is stored.
+
 ## v0.1.1 release checks
 
 The release workflow checks the locked dependency graph and screens the build outputs, embedded WebAssembly, source archive, installed Windows binaries, and Linux package binaries. Public web bundles have an empty local import guide. Recovery records remain in the browser profile.

@@ -1,5 +1,5 @@
-use glyph_document::{Document, TabSection};
-use glyph_formats::{
+use apollo_document::{Document, TabSection};
+use apollo_formats::{
     LayoutChange, change_word_layout, import_docx, inspect_word_layout, write_docx,
 };
 use std::io::{Cursor, Read};
@@ -25,7 +25,7 @@ fn xml(data: &[u8], part: &str) -> String {
 }
 
 #[test]
-fn a_new_table_and_page_text_survive_glyph_and_word_saves() {
+fn a_new_table_and_page_text_survive_apollo_and_word_saves() {
     let mut doc = Document::from_text("First page\nNotes");
     doc.set_sections(&[
         TabSection {
@@ -79,8 +79,8 @@ fn a_new_table_and_page_text_survive_glyph_and_word_saves() {
     )
     .unwrap();
     let mut bytes = Cursor::new(Vec::new());
-    glyph_storage::encode(&mut bytes, &doc).unwrap();
-    let stored = glyph_storage::decode(bytes.get_ref()).unwrap();
+    apollo_storage::encode(&mut bytes, &doc).unwrap();
+    let stored = apollo_storage::decode(bytes.get_ref()).unwrap();
     let (reopened, _) = import_docx(&export(&stored)).unwrap();
     let layout = inspect_word_layout(&reopened).unwrap();
     assert_eq!(layout.header.as_deref(), Some("Field notebook"));

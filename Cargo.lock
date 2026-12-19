@@ -111,6 +111,104 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 
 [[package]]
+name = "apollo"
+version = "0.2.0"
+dependencies = [
+ "apollo-document",
+ "apollo-formats",
+ "apollo-storage",
+ "base64",
+ "dirs 4.0.0",
+ "embed-resource",
+ "fontique",
+ "futures-channel",
+ "gpui",
+ "image",
+ "raw-window-handle",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "unicode-linebreak",
+ "unicode-segmentation",
+ "windows 0.61.3",
+ "windows-collections 0.2.0",
+ "windows-future 0.2.1",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "apollo-document"
+version = "0.2.0"
+dependencies = [
+ "proptest",
+ "regex",
+ "serde",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "unicode-segmentation",
+ "uuid",
+]
+
+[[package]]
+name = "apollo-formats"
+version = "0.2.0"
+dependencies = [
+ "apollo-document",
+ "apollo-storage",
+ "base64",
+ "cfb",
+ "encoding_rs",
+ "hayro",
+ "hayro-cmap",
+ "hayro-interpret",
+ "hayro-syntax",
+ "image",
+ "krilla",
+ "parley",
+ "roxmltree 0.21.2",
+ "serde",
+ "tempfile",
+ "thiserror 2.0.21",
+ "zip",
+]
+
+[[package]]
+name = "apollo-storage"
+version = "0.2.0"
+dependencies = [
+ "apollo-document",
+ "base64",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.21",
+ "zip",
+]
+
+[[package]]
+name = "apollo-validation"
+version = "0.2.0"
+dependencies = [
+ "apollo-document",
+ "apollo-storage",
+ "criterion",
+ "parley",
+ "tempfile",
+ "yrs",
+]
+
+[[package]]
+name = "apollo-web"
+version = "0.2.0"
+dependencies = [
+ "apollo-document",
+ "apollo-formats",
+ "apollo-storage",
+ "serde_json",
+]
+
+[[package]]
 name = "ar_archive_writer"
 version = "0.5.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2351,104 +2449,6 @@ dependencies = [
  "slotmap",
  "wasm-bindgen",
  "web-sys",
-]
-
-[[package]]
-name = "glyph"
-version = "0.1.1"
-dependencies = [
- "base64",
- "dirs 4.0.0",
- "embed-resource",
- "fontique",
- "futures-channel",
- "glyph-document",
- "glyph-formats",
- "glyph-storage",
- "gpui",
- "image",
- "raw-window-handle",
- "serde",
- "serde_json",
- "tempfile",
- "unicode-linebreak",
- "unicode-segmentation",
- "windows 0.61.3",
- "windows-collections 0.2.0",
- "windows-future 0.2.1",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "glyph-document"
-version = "0.1.1"
-dependencies = [
- "proptest",
- "regex",
- "serde",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "unicode-segmentation",
- "uuid",
-]
-
-[[package]]
-name = "glyph-formats"
-version = "0.1.1"
-dependencies = [
- "base64",
- "cfb",
- "encoding_rs",
- "glyph-document",
- "glyph-storage",
- "hayro",
- "hayro-cmap",
- "hayro-interpret",
- "hayro-syntax",
- "image",
- "krilla",
- "parley",
- "roxmltree 0.21.2",
- "serde",
- "tempfile",
- "thiserror 2.0.21",
- "zip",
-]
-
-[[package]]
-name = "glyph-storage"
-version = "0.1.1"
-dependencies = [
- "base64",
- "glyph-document",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.21",
- "zip",
-]
-
-[[package]]
-name = "glyph-validation"
-version = "0.1.1"
-dependencies = [
- "criterion",
- "glyph-document",
- "glyph-storage",
- "parley",
- "tempfile",
- "yrs",
-]
-
-[[package]]
-name = "glyph-web"
-version = "0.1.1"
-dependencies = [
- "glyph-document",
- "glyph-formats",
- "glyph-storage",
- "serde_json",
 ]
 
 [[package]]

@@ -50,18 +50,18 @@ jobs:
           rustup toolchain install 1.96.0 --profile minimal --target "$TARGET"
           rustup override set 1.96.0
           if [ "$PLATFORM" = web ]; then
-            python web/build.py dist/input/Glyph.html
-            python tools/dependency_inventory.py glyph-web "$TARGET" dist/licenses
-            CARGO_TARGET_DIR="$RUNNER_TEMP/wasm-rebuild" python web/build.py "$RUNNER_TEMP/Glyph.html"
-            cmp dist/input/Glyph.html "$RUNNER_TEMP/Glyph.html"
-            python tools/check_distribution.py dist/input/Glyph.html
+            python web/build.py dist/input/Apollo.html
+            python tools/dependency_inventory.py apollo-web "$TARGET" dist/licenses
+            CARGO_TARGET_DIR="$RUNNER_TEMP/wasm-rebuild" python web/build.py "$RUNNER_TEMP/Apollo.html"
+            cmp dist/input/Apollo.html "$RUNNER_TEMP/Apollo.html"
+            python tools/check_distribution.py dist/input/Apollo.html
             python tools/package_release.py web dist/web --binary dist/input --inventory dist/licenses
           else
-            args=(-p glyph --bin glyph)
-            if [ "$PLATFORM" = windows ]; then args+=(--features packaged-library --bin glyph-home); fi
+            args=(-p apollo --bin apollo)
+            if [ "$PLATFORM" = windows ]; then args+=(--features packaged-library --bin apollo-home); fi
             python tools/release_env.py "$TARGET" "${args[@]}"
-            python tools/dependency_inventory.py glyph "$TARGET" dist/licenses
-            for f in "target/$TARGET/release/glyph" "target/$TARGET/release/glyph.exe" "target/$TARGET/release/glyph-home.exe"; do
+            python tools/dependency_inventory.py apollo "$TARGET" dist/licenses
+            for f in "target/$TARGET/release/apollo" "target/$TARGET/release/apollo.exe" "target/$TARGET/release/apollo-home.exe"; do
               if [ -f "$f" ]; then python tools/check_distribution.py "$f"; fi
             done
             python tools/package_release.py "$PLATFORM" "dist/$PLATFORM" --binary "target/$TARGET/release" --inventory dist/licenses
@@ -73,21 +73,21 @@ jobs:
           $setup = Get-ChildItem dist/windows/*-setup.exe
           $proc = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru -WindowStyle Hidden
           if ($proc.ExitCode) { throw 'Installer failed' }
-          python tools/check_distribution.py "$env:LOCALAPPDATA/Programs/Glyph/Glyph.exe" "$env:LOCALAPPDATA/Programs/Glyph/GlyphHome.exe"
+          python tools/check_distribution.py "$env:LOCALAPPDATA/Programs/Apollo/Apollo.exe" "$env:LOCALAPPDATA/Programs/Apollo/ApolloHome.exe"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python tools/test_crash_windows.py "$env:LOCALAPPDATA/Programs/Glyph/Glyph.exe"
+          python tools/test_crash_windows.py "$env:LOCALAPPDATA/Programs/Apollo/Apollo.exe"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $proc = Start-Process "$env:LOCALAPPDATA/Programs/Glyph/Uninstall.exe" -ArgumentList '/S' -Wait -PassThru -WindowStyle Hidden
+          $proc = Start-Process "$env:LOCALAPPDATA/Programs/Apollo/Uninstall.exe" -ArgumentList '/S' -Wait -PassThru -WindowStyle Hidden
           if ($proc.ExitCode) { throw 'Uninstall failed' }
       - if: matrix.platform == 'linux'
         run: |
           sudo apt-get install -y ./dist/linux/*.deb
-          python tools/check_distribution.py /usr/bin/glyph
-          xvfb-run -a python3 tools/test_native_open.py /usr/bin/glyph
+          python tools/check_distribution.py /usr/bin/apollo
+          xvfb-run -a python3 tools/test_native_open.py /usr/bin/apollo
           artifact=$(realpath dist/linux/*.AppImage)
           cd "$RUNNER_TEMP"
           "$artifact" --appimage-extract >/dev/null
-          python "$GITHUB_WORKSPACE/tools/check_distribution.py" "$PWD/squashfs-root/usr/bin/glyph"
+          python "$GITHUB_WORKSPACE/tools/check_distribution.py" "$PWD/squashfs-root/usr/bin/apollo"
           xvfb-run -a python3 "$GITHUB_WORKSPACE/tools/test_native_open.py" "$PWD/squashfs-root/AppRun"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -106,7 +106,7 @@ jobs:
       - run: |
           rustup toolchain install 1.96.0 --profile minimal
           rustup override set 1.96.0
-          python tools/dependency_inventory.py glyph workspace "$RUNNER_TEMP/source-inventory"
+          python tools/dependency_inventory.py apollo workspace "$RUNNER_TEMP/source-inventory"
           python tools/package_release.py source dist/source --inventory "$RUNNER_TEMP/source-inventory"
           cd dist/source
           sha256sum --check SHA256SUMS.txt

@@ -42,7 +42,7 @@ mod windows_library_visit;
 
 use std::{borrow::Cow, path::PathBuf};
 
-use glyph_document::{
+use apollo_document::{
     BookRevision, Document, DocumentError, Editor, Kind, Paragraph, Style, TabbedEditor,
 };
 use gpui::{
@@ -51,16 +51,16 @@ use gpui::{
     point, px, size,
 };
 
-const LOGO: &str = "glyph-mark.png";
-const DARK_LOGO: &str = "glyph-mark-dark.png";
+const LOGO: &str = "apollo-mark.png";
+const DARK_LOGO: &str = "apollo-mark-dark.png";
 
 struct Assets;
 
 impl AssetSource for Assets {
     fn load(&self, path: &str) -> gpui::Result<Option<Cow<'static, [u8]>>> {
         let bytes = match path {
-            LOGO => include_bytes!("../../../assets/branding/glyph-mark.png").as_slice(),
-            DARK_LOGO => include_bytes!("../../../assets/branding/glyph-mark-dark.png").as_slice(),
+            LOGO => include_bytes!("../../../assets/branding/apollo-mark.png").as_slice(),
+            DARK_LOGO => include_bytes!("../../../assets/branding/apollo-mark-dark.png").as_slice(),
             _ => return Ok(None),
         };
         Ok(Some(Cow::Borrowed(bytes)))
@@ -99,7 +99,7 @@ struct Workspace {
     library: library::Library,
     search: Entity<search::Search>,
     tab_filter: Entity<search::Search>,
-    tab_scroll: std::collections::HashMap<glyph_document::BlockId, gpui::Point<Pixels>>,
+    tab_scroll: std::collections::HashMap<apollo_document::BlockId, gpui::Point<Pixels>>,
     folded: std::collections::HashSet<ui::Branch>,
     outline_scroll: ScrollHandle,
     library_scroll: ScrollHandle,
@@ -120,7 +120,7 @@ struct Workspace {
     align_opening_caret: bool,
     dragging: bool,
     vertical_x: Option<Pixels>,
-    marked: Option<std::ops::Range<glyph_document::Position>>,
+    marked: Option<std::ops::Range<apollo_document::Position>>,
     focus: FocusHandle,
 }
 
@@ -201,7 +201,7 @@ impl Workspace {
         self.theme_open = false;
         self.controls.close();
         self.focus.focus(window);
-        window.set_window_title("Glyph");
+        window.set_window_title("Apollo");
         cx.notify();
     }
 
@@ -216,7 +216,7 @@ impl Workspace {
         self.theme_open = false;
         self.controls.close();
         self.focus.focus(window);
-        window.set_window_title(&format!("{} — Glyph", self.title()));
+        window.set_window_title(&format!("{} — Apollo", self.title()));
         cx.notify();
     }
 
@@ -340,7 +340,7 @@ fn welcome_document() -> Result<Document, DocumentError> {
         ..plain.clone()
     };
     Document::new(vec![
-        Paragraph::new(Kind::Heading1, &[("Welcome to Glyph", plain.clone())])?,
+        Paragraph::new(Kind::Heading1, &[("Welcome to Apollo", plain.clone())])?,
         Paragraph::new(
             Kind::Body,
             &[("Documents at native speed.", italic.clone())],
@@ -349,7 +349,7 @@ fn welcome_document() -> Result<Document, DocumentError> {
             Kind::Body,
             &[
                 (
-                    "Glyph is a native workspace for writing. Start with a blank page or make this one your own. ",
+                    "Apollo is a native workspace for writing. Start with a blank page or make this one your own. ",
                     plain.clone(),
                 ),
                 ("Everything you write stays on your device.", bold.clone()),
@@ -373,7 +373,7 @@ fn welcome_document() -> Result<Document, DocumentError> {
         Paragraph::new(
             Kind::Body,
             &[(
-                "Save your draft as a Glyph document to keep its text, headings, and formatting together. Open it again whenever you want to pick up where you left off.",
+                "Save your draft as an Apollo document to keep its text, headings, and formatting together. Open it again whenever you want to pick up where you left off.",
                 plain,
             )],
         )?,
@@ -428,11 +428,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let options = WindowOptions {
             window_bounds: Some(WindowBounds::Windowed(bounds)),
             titlebar: Some(TitlebarOptions {
-                title: Some("Glyph".into()),
+                title: Some("Apollo".into()),
                 ..Default::default()
             }),
             window_min_size: Some(size(px(700.), px(530.))),
-            app_id: Some("app.glyph.editor".into()),
+            app_id: Some("app.apollo.editor".into()),
             ..Default::default()
         };
         let result = app.open_window(options, move |window, app| {
@@ -470,7 +470,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             view
         });
         if let Err(error) = result {
-            eprintln!("Could not open Glyph: {error:#}");
+            eprintln!("Could not open Apollo: {error:#}");
             app.quit();
             return;
         }

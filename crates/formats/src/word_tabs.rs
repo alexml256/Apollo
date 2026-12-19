@@ -1,6 +1,6 @@
-//! Store explicit Glyph navigation as an OPC custom XML part, independent of Word layout.
+//! Store explicit Apollo navigation as an OPC custom XML part, independent of Word layout.
 use crate::{FormatError, word, word_export::escape};
-use glyph_document::{Document, TabSection};
+use apollo_document::{Document, TabSection};
 use roxmltree::Document as Xml;
 use std::{
     collections::{BTreeMap, HashMap},

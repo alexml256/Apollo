@@ -6,7 +6,7 @@ const {pathToFileURL} = require("node:url");
 const {browserType,offlinePage} = require("./test_offline.cjs");
 
 async function main() {
-  const browser = await browserType.launch({headless:true,executablePath:process.env.GLYPH_TEST_BROWSER || undefined});
+  const browser = await browserType.launch({headless:true,executablePath:process.env.APOLLO_TEST_BROWSER || undefined});
   try {
     const page = await offlinePage(browser);
     page.setDefaultTimeout(20000);

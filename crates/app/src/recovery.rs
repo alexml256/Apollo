@@ -1,6 +1,6 @@
 use crate::{Workspace, recovery_paths};
-use glyph_document::{BookRevision, Editor};
-use glyph_storage::recovery::Session;
+use apollo_document::{BookRevision, Editor};
+use apollo_storage::recovery::Session;
 use gpui::{Context, Window};
 use std::{
     io,
@@ -137,7 +137,7 @@ impl Workspace {
         self.busy = true;
         let job = cx
             .background_executor()
-            .spawn(async move { glyph_storage::recovery::recover_next(&root) });
+            .spawn(async move { apollo_storage::recovery::recover_next(&root) });
         cx.spawn_in(window, async move |view, cx| {
             let result = job.await;
             let _ = view.update_in(cx, |v, window, cx| {

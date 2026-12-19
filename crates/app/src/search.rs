@@ -1,6 +1,6 @@
 use std::ops::Range;
 
-use glyph_document::{Direction, Document, Editor, Position, Selection};
+use apollo_document::{Direction, Document, Editor, Position, Selection};
 use gpui::{
     App, Bounds, ClipboardItem, Context, ElementInputHandler, Entity, EntityInputHandler,
     FocusHandle, IntoElement, KeyDownEvent, MouseButton, Pixels, Point, ShapedLine, TextRun,

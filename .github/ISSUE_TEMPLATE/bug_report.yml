@@ -1,12 +1,12 @@
 name: Bug report
-description: Report an issue you can reproduce in Glyph
+description: Report an issue you can reproduce in Apollo
 title: "[Bug] "
 body:
   - type: input
     id: environment
     attributes:
-      label: Glyph version and platform
-      placeholder: v0.1.0, Windows x64 or Firefox
+      label: Apollo version and platform
+      placeholder: v0.2.0, Windows x64 or Firefox
     validations:
       required: true
   - type: textarea

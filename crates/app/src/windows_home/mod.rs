@@ -665,7 +665,7 @@ pub(crate) fn run(library: Library, visit: Visit) -> (Library, Launch, Visit) {
         SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         let instance = GetModuleHandleW(null());
         let icon = LoadIconW(instance, std::ptr::without_provenance(1));
-        let class = windows_sys::w!("GlyphDocumentLibrary");
+        let class = windows_sys::w!("ApolloDocumentLibrary");
         let wc = WNDCLASSW {
             lpfnWndProc: Some(wndproc),
             hInstance: instance,
@@ -705,7 +705,7 @@ pub(crate) fn run(library: Library, visit: Visit) -> (Library, Launch, Visit) {
         let hwnd = CreateWindowExW(
             0,
             class,
-            windows_sys::w!("Glyph"),
+            windows_sys::w!("Apollo"),
             style,
             work.left + (work.right - work.left - width) / 2,
             work.top + (work.bottom - work.top - height) / 2,

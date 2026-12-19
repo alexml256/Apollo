@@ -4,7 +4,7 @@ use std::{
     sync::Arc,
 };
 
-use glyph_document::{Alignment, Document, Kind, PageSetup, Paragraph, ParagraphFormat, Style};
+use apollo_document::{Alignment, Document, Kind, PageSetup, Paragraph, ParagraphFormat, Style};
 use hayro_cmap::BfString;
 use hayro_interpret::{
     BlendMode, ClipPath, Context, Device, DrawMode, DrawProps, Image, ImageDrawProps,

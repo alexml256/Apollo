@@ -1,5 +1,5 @@
 name: Feature request
-description: Describe a workflow that Glyph could support
+description: Describe a workflow that Apollo could support
 body:
   - type: textarea
     id: workflow

@@ -13,7 +13,7 @@ pub(crate) fn load(paths: Vec<PathBuf>, mut emit: impl FnMut(PathBuf, Option<Pre
     }
 }
 
-// The shortcut process requests a batch of Word/Glyph previews over anonymous pipes.
+// The shortcut process requests a batch of Word/Apollo previews over anonymous pipes.
 // Limit the request to the size of a library index and stream one bounded result per file.
 pub(crate) fn write_batch() -> io::Result<()> {
     let input = io::stdin();

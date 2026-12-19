@@ -8,7 +8,7 @@ const {browserType} = require("./test_offline.cjs");
 const input = process.argv[2];
 const hosted = /^https?:\/\//u.test(input);
 const url = hosted ? input : pathToFileURL(path.resolve(input)).href;
-const launchOptions = {headless:true,executablePath:process.env.GLYPH_TEST_BROWSER || undefined};
+const launchOptions = {headless:true,executablePath:process.env.APOLLO_TEST_BROWSER || undefined};
 const contextOptions = {offline:!hosted,acceptDownloads:true};
 const status = (page,text) => page.locator("#status").filter({hasText:text}).waitFor();
 const card = (page,name) => page.getByRole("button",{name,exact:true});
@@ -153,7 +153,7 @@ async function metadataAcrossTabs(context) {
   original=await recordAfterEdit(" Saved before trash.");
   await action(other,"Move to Trash…");
   await dialog(other).getByRole("button",{name:"Move to Trash",exact:true}).click();
-  await status(other,"Document moved to Glyph Trash");
+  await status(other,"Document moved to Apollo Trash");
   assert.ok((await backup(other,id)).meta.trashed);
   await section(other,"trash");
   await menu(other,"Renamed draft");
@@ -187,7 +187,7 @@ async function conflictsAndDeletion(context) {
     await Promise.all([first,second].map(page => page.evaluate(() => restoreStorageReads())));
   }
   await second.waitForFunction(() => readRecoveryEntries().size===2);
-  const copies=await second.evaluate(() => navigator.locks.request("glyph.recovery",() => Array.from(readRecoveryEntries().values())));
+  const copies=await second.evaluate(() => navigator.locks.request("apollo.recovery",() => Array.from(readRecoveryEntries().values())));
   assert.equal(copies.length,2);
   assert.ok(copies.some(entry => entry.content.blocks[0].text.includes("tab A")));
   assert.ok(copies.some(entry => entry.content.blocks[0].text.includes("tab B")));
@@ -198,7 +198,7 @@ async function conflictsAndDeletion(context) {
   await menu(library,"Concurrent draft");
   await action(library,"Move to Trash…");
   await dialog(library).getByRole("button",{name:"Move to Trash",exact:true}).click();
-  await status(library,"Document moved to Glyph Trash");
+  await status(library,"Document moved to Apollo Trash");
   await section(library,"trash");
   await menu(library,"Concurrent draft");
   await action(library,"Delete permanently…");
@@ -241,7 +241,7 @@ async function failedWrites(context,disableLocks) {
   const download=page.waitForEvent("download");
   await page.locator("#download").click();
   const bytes=await fs.readFile(await (await download).path());
-  assert.ok(await page.evaluate(async bytes => DocModel.decode.decode(await glyphCodec(1,Uint8Array.from(bytes)))
+  assert.ok(await page.evaluate(async bytes => DocModel.decode.decode(await apolloCodec(1,Uint8Array.from(bytes)))
     .includes("Unsaved local edit."),Array.from(bytes)));
   if (disableLocks) {
     await page.reload();
@@ -251,7 +251,7 @@ async function failedWrites(context,disableLocks) {
 
 async function migrateAcrossRestart() {
   const root=path.resolve(os.tmpdir());
-  const profile=await fs.mkdtemp(path.join(root,"glyph-recovery-"));
+  const profile=await fs.mkdtemp(path.join(root,"apollo-recovery-"));
   const name="Legacy Ω draft";
   const id="3fae0aa1-27bd-415d-a701-fab1a9fc2a90";
   try {
@@ -261,7 +261,7 @@ async function migrateAcrossRestart() {
       const page=await libraryPage(context);
       await page.evaluate(async ({id,name}) => {
         const meta={id,title:name,source:"txt",type:"document",time:Date.now(),revision:1,starred:false};
-        const content=JSON.parse(DocModel.decode.decode(await glyphCodec(5,DocModel.utf8.encode("A v0.1.0 recovery record."))));
+        const content=JSON.parse(DocModel.decode.decode(await apolloCodec(5,DocModel.utf8.encode("A v0.1.0 recovery record."))));
         localStorage.setItem(legacyDraftPrefix+id,JSON.stringify({meta,content}));
       },{id,name});
       await page.reload();
@@ -283,7 +283,7 @@ async function migrateAcrossRestart() {
       assert.equal((await backup(page,id)).meta.revision,2);
     } finally { await context.close(); }
   } finally {
-    if (path.dirname(path.resolve(profile))===root && path.basename(profile).startsWith("glyph-recovery-")) {
+    if (path.dirname(path.resolve(profile))===root && path.basename(profile).startsWith("apollo-recovery-")) {
       await fs.rm(profile,{recursive:true,force:true,maxRetries:3});
     }
   }

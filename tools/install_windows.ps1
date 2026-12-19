@@ -2,7 +2,7 @@ param([Parameter(Mandatory)][string]$PackageDirectory)
 $ErrorActionPreference = 'Stop'
 
 $source = (Resolve-Path -LiteralPath $PackageDirectory).Path
-$files = @('GlyphHome.exe', 'Glyph.exe', 'LICENSE', 'THIRD-PARTY-LICENSES.txt')
+$files = @('ApolloHome.exe', 'Apollo.exe', 'LICENSE', 'THIRD-PARTY-LICENSES.txt')
 if ([IO.File]::Exists((Join-Path $source 'NOTICE'))) { $files += 'NOTICE' }
 $hashes = @{}
 foreach ($name in $files) {
@@ -14,13 +14,13 @@ try {
     $version = [BitConverter]::ToString($digest.ComputeHash([Text.Encoding]::UTF8.GetBytes($manifest))).Replace('-', '').Substring(0, 20).ToLowerInvariant()
 } finally { $digest.Dispose() }
 
-$root = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs/Glyph'
+$root = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs/Apollo'
 $release = [IO.Directory]::CreateDirectory((Join-Path $root "releases/$version")).FullName
 # Finish and verify the complete pair before publishing its shortcut.
 foreach ($name in $files) {
     $destination = Join-Path $release $name
     if (-not [IO.File]::Exists($destination)) {
-        $stage = Join-Path $release ('.glyph-' + [Guid]::NewGuid().ToString('N') + '.tmp')
+        $stage = Join-Path $release ('.apollo-' + [Guid]::NewGuid().ToString('N') + '.tmp')
         try {
             [IO.File]::Copy((Join-Path $source $name), $stage)
             if ((Get-FileHash -LiteralPath $stage).Hash -ne $hashes[$name]) { throw "Incomplete copy of $name" }
@@ -32,22 +32,22 @@ foreach ($name in $files) {
 }
 
 $desktop = [Environment]::GetFolderPath('DesktopDirectory')
-$link = Join-Path $desktop 'Glyph.lnk'
+$link = Join-Path $desktop 'Apollo.lnk'
 $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($link)
 if ([IO.File]::Exists($link) -and $shortcut.TargetPath -and
     -not [IO.Path]::GetFullPath($shortcut.TargetPath).StartsWith(($root + '\'), [StringComparison]::OrdinalIgnoreCase)) {
-    throw "The existing Glyph shortcut points to a different installation: $($shortcut.TargetPath)"
+    throw "The existing Apollo shortcut points to a different installation: $($shortcut.TargetPath)"
 }
-$homeExe = Join-Path $release 'GlyphHome.exe'
+$homeExe = Join-Path $release 'ApolloHome.exe'
 $shortcut.TargetPath = $homeExe
 $shortcut.Arguments = ''
 $shortcut.WorkingDirectory = $release
 $shortcut.IconLocation = "$homeExe,0"
-$shortcut.Description = 'Glyph — Documents at native speed.'
+$shortcut.Description = 'Apollo — Documents at native speed.'
 $shortcut.Save()
 $verified = $shell.CreateShortcut($link)
-if ($verified.TargetPath -ine $homeExe -or $verified.IconLocation -notlike "*GlyphHome.exe,0") {
-    throw 'Could not verify the Glyph shortcut'
+if ($verified.TargetPath -ine $homeExe -or $verified.IconLocation -notlike "*ApolloHome.exe,0") {
+    throw 'Could not verify the Apollo shortcut'
 }
-[pscustomobject]@{ Shortcut=$link; Target=$homeExe; Editor=(Join-Path $release 'Glyph.exe'); Version=$version } | ConvertTo-Json -Compress
+[pscustomobject]@{ Shortcut=$link; Target=$homeExe; Editor=(Join-Path $release 'Apollo.exe'); Version=$version } | ConvertTo-Json -Compress

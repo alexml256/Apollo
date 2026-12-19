@@ -1,6 +1,6 @@
 use std::ops::Range;
 
-use glyph_document::{Direction, Document, Kind, Mark, Position, Selection};
+use apollo_document::{Direction, Document, Kind, Mark, Position, Selection};
 use gpui::{
     Bounds, ClipboardItem, Context, EntityInputHandler, KeyDownEvent, MouseDownEvent,
     MouseMoveEvent, Pixels, Point, UTF16Selection, Window, point, px,
@@ -211,7 +211,7 @@ impl Workspace {
     }
 
     fn insert_paragraph(&mut self) {
-        use glyph_document::List;
+        use apollo_document::List;
         let block = self.editor.active_paragraph();
         if self.editor.selection().is_empty()
             && block.text().is_empty()
@@ -288,7 +288,7 @@ impl Workspace {
         if (event.modifiers.control || event.modifiers.platform)
             && let Some(index) = self.editor.document().block_index(pos.block)
             && let Some(url) = self.editor.document().blocks()[index].link_at(pos.byte)
-            && glyph_formats::web_link(url)
+            && apollo_formats::web_link(url)
         {
             cx.open_url(url);
             return;

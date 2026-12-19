@@ -23,7 +23,7 @@ Launching the editor in a new process and painting a 200-paragraph document took
 ## Document core
 
 ~~~sh
-cargo bench --locked -p glyph-validation --bench baseline
+cargo bench --locked -p apollo-validation --bench baseline
 ~~~
 
 The reproducible fixture contains 1,000 paragraphs with two formatting runs each. It includes Cyrillic, Arabic script, and emoji. Criterion takes 30 measurements after warm-up.
@@ -32,7 +32,7 @@ The reproducible fixture contains 1,000 paragraphs with two formatting runs each
 | --- | ---: | ---: |
 | Insert a character in the middle of a document and undo | 2.07 µs | 1.98–2.17 µs |
 | Shape and wrap one styled paragraph with Parley | 72.0 µs | 70.9–73.7 µs |
-| Read and validate a `.glyph` file with 1,000 paragraphs from a warm file cache | 2.21 ms | 2.14–2.30 ms |
+| Read and validate a `.apollo` file with 1,000 paragraphs from a warm file cache | 2.21 ms | 2.14–2.30 ms |
 
 The first workload measures core transactions. The second uses a warmed font database. The third covers ZIP, UTF-8 JSON, and model invariant checks. Criterion flagged several slow samples in the first two.
 
@@ -47,6 +47,6 @@ The harness posts 160 `WM_CHAR` events and pairs each event with the completed f
 Run the following from the repository root on Windows with Python and the [build prerequisites](../development/build-from-source.md). Set `GPUI_FXC_PATH` to the Windows SDK shader compiler as described there.
 
 ~~~powershell
-cargo build --locked --release -p glyph --features "packaged-library,perf-probes" --bins
-py tools/measure_windows.py target/release/glyph-home.exe --editor-exe target/release/glyph.exe --idle 30 --out measurements.json
+cargo build --locked --release -p apollo --features "packaged-library,perf-probes" --bins
+py tools/measure_windows.py target/release/apollo-home.exe --editor-exe target/release/apollo.exe --idle 30 --out measurements.json
 ~~~

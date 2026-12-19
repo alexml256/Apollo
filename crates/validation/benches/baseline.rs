@@ -1,9 +1,9 @@
 use std::{hint::black_box, time::Duration};
 
+use apollo_document::{Document, Editor, Kind, Paragraph, Selection, Style};
+use apollo_storage::{open, save};
+use apollo_validation::shape;
 use criterion::{Criterion, criterion_group, criterion_main};
-use glyph_document::{Document, Editor, Kind, Paragraph, Selection, Style};
-use glyph_storage::{open, save};
-use glyph_validation::shape;
 use parley::{FontContext, LayoutContext};
 
 const BLOCKS: usize = 1_000;
@@ -53,7 +53,7 @@ fn baseline(criterion: &mut Criterion) {
     });
 
     let temp = tempfile::tempdir().unwrap();
-    let path = temp.path().join("fixture.glyph");
+    let path = temp.path().join("fixture.apollo");
     save(&path, &document, false).unwrap();
     group.bench_function("read_and_validate_1000_paragraphs_warm", |b| {
         b.iter(|| black_box(open(black_box(&path)).unwrap()))

@@ -3,7 +3,7 @@ let layoutHistory = null;
 
 async function documentCore(operation, payload) {
   const bytes = DocModel.utf8.encode(JSON.stringify(payload));
-  return JSON.parse(new TextDecoder().decode(await glyphCodec(operation, bytes)));
+  return JSON.parse(new TextDecoder().decode(await apolloCodec(operation, bytes)));
 }
 
 async function editWordLayout() {
